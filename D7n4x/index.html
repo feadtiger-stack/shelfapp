@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>DayDrop — shelfapp.ru</title>
+  <meta name="description" content="Живой счётчик до лета, праздников и своих дат прямо в Safari без App Store.">
+  <meta name="theme-color" content="#0a1020">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="shelfapp.ru">
+  <meta property="og:title" content="DayDrop — веб-версия для iPhone | shelfapp.ru">
+  <meta property="og:description" content="Живой счётчик до лета, праздников и своих дат прямо в Safari без App Store.">
+  <meta property="og:url" content="https://shelfapp.ru/D7n4x/">
+  <meta property="og:image" content="https://shelfapp.ru/assets/icons/daydrop.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DayDrop — веб-версия для iPhone | shelfapp.ru">
+  <meta name="twitter:description" content="Живой счётчик до лета, праздников и своих дат прямо в Safari без App Store.">
+  <meta name="twitter:image" content="https://shelfapp.ru/assets/icons/daydrop.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DayDrop">
+  <meta name="theme-color" content="#10192b">
+  <style>
+    
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.10);
+  --glass-bg-strong: rgba(255, 255, 255, 0.16);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  --shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+  --text: #f8fafc;
+  --muted: rgba(235, 242, 255, 0.68);
+  --a1: #5ac8fa;
+  --a2: #0a84ff;
+  --radius: 24px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%; color: var(--text); font-family: var(--font);
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(120, 175, 255, 0.34), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 85% 18%, rgba(168, 218, 255, 0.24), transparent 55%),
+    radial-gradient(ellipse 75% 65% at 50% 95%, rgba(56, 118, 210, 0.30), transparent 60%),
+    linear-gradient(180deg, #10192b 0%, #16233c 48%, #0e1626 100%);
+  background-attachment: fixed;
+}
+
+.ambient-bg {
+  position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+}
+.ambient-bg .orb {
+  position: absolute; border-radius: 50%; filter: blur(64px); opacity: 0.42;
+  will-change: transform;
+}
+.ambient-bg .orb.o1 {
+  width: 340px; height: 340px; top: -80px; left: -60px;
+  background: radial-gradient(circle, rgba(90, 200, 250, 0.55), transparent 70%);
+  animation: orbFloatA 16s ease-in-out infinite alternate;
+}
+.ambient-bg .orb.o2 {
+  width: 320px; height: 320px; bottom: -70px; right: -60px;
+  background: radial-gradient(circle, rgba(94, 92, 230, 0.50), transparent 70%);
+  animation: orbFloatB 20s ease-in-out infinite alternate;
+}
+@keyframes orbFloatA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(48px, 36px, 0) scale(1.12); }
+}
+@keyframes orbFloatB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-44px, -32px, 0) scale(1.1); }
+}
+@keyframes viewIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+.live-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: #30d158; box-shadow: 0 0 8px rgba(48, 209, 88, 0.75);
+  animation: livePulse 2s ease-in-out infinite; vertical-align: middle; margin-right: 6px;
+}
+
+.glass {
+  animation: viewIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shine), var(--shadow);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-radius: var(--radius);
+}
+.glass-soft {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+}
+.segmented {
+  display: flex; gap: 4px; padding: 4px; border-radius: 14px;
+  background: rgba(0, 0, 0, 0.24); border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.seg-btn {
+  flex: 1; border: none; background: transparent; color: var(--muted);
+  padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: background 0.18s, color 0.18s;
+}
+.seg-btn.active {
+  background: rgba(255, 255, 255, 0.22); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+.ios-btn {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  color: #fff; border-radius: 14px; padding: 11px 16px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s, box-shadow 0.18s;
+}
+.ios-btn:active { transform: scale(0.97); }
+.ios-btn-primary {
+  background: rgba(255, 255, 255, 0.92); color: #0b1324; border-color: #fff;
+}
+.ios-btn-danger {
+  background: rgba(255, 69, 58, 0.22); border-color: rgba(255, 69, 58, 0.38); color: #ffb4ae;
+}
+.ios-input {
+  width: 100%; background: rgba(0, 0, 0, 0.24); border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff; border-radius: 13px; padding: 11px 13px; font-size: 15px; font-weight: 600;
+  outline: none; font-family: inherit;
+}
+.ios-input:focus { border-color: rgba(255, 255, 255, 0.48); background: rgba(0, 0, 0, 0.32); }
+.partner-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px;
+}
+@media (max-width: 360px) { .partner-row { grid-template-columns: 1fr; } }
+.partner-pill {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 9px 11px; border-radius: 14px; text-decoration: none;
+  background: rgba(255, 149, 0, 0.12); border: 1px solid rgba(255, 159, 10, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 160, 0.20);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  color: #fff3e0; font-size: 11px; line-height: 1.3;
+}
+.partner-pill.shop {
+  background: rgba(255, 115, 0, 0.14); border-color: rgba(255, 136, 0, 0.34);
+}
+.partner-pill .p-top { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 11.5px; color: #ffbe5c; }
+.partner-pill .p-sub { color: rgba(255, 240, 220, 0.82); font-size: 10.5px; }
+
+
+    .app { max-width: 500px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom)); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .brand { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 9px; }
+    .top-back { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16); }
+    .hero { padding: 22px; margin-bottom: 14px; }
+    .hero-days { font-size: 50px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .hms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .hms-box { background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 9px; text-align: center; }
+    .hms-val { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .hms-lbl { font-size: 11px; color: var(--muted); }
+    .pills { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
+    .pill { border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: var(--muted); padding: 7px 13px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .pill.active { background: rgba(255,255,255,0.92); color: #0c1424; border-color: #fff; }
+    .ev-card { padding: 14px 16px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+    .ev-card.pinned { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.38); }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span></div>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>
+        DayDrop
+      </div>
+      <a href="../daydrop/" class="top-back">← shelfapp.ru</a>
+    </div>
+
+    <div class="glass hero" id="heroCard"></div>
+
+    <div class="pills" id="filterPills">
+      <button class="pill active" data-f="all">Все</button>
+      <button class="pill" data-f="season">Сезоны</button>
+      <button class="pill" data-f="holiday">Праздники</button>
+      <button class="pill" data-f="custom">Мои даты</button>
+    </div>
+
+    <div id="eventList"></div>
+
+    <div class="glass" style="padding:18px;margin-top:14px;">
+      <div style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:8px;">ДОБАВИТЬ СВОЮ ДАТУ</div>
+      <input type="text" id="evTitle" class="ios-input" placeholder="День рождения, каникулы..." style="margin-bottom:8px;">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+        <input type="date" id="evDate" class="ios-input" style="flex:1;">
+        <label style="font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:5px;">
+          <input type="checkbox" id="evRec" checked> Каждый год
+        </label>
+      </div>
+      <button class="ios-btn ios-btn-primary" id="addEvBtn" style="width:100%;">Добавить событие</button>
+    </div>
+    <div class="partner-row">
+      <a class="partner-pill" href="https://floxystore.ru/" target="_blank" rel="noopener">
+        <div class="p-top"><span>FloxyStore</span><span>↗</span></div>
+        <div class="p-sub">Сайты и игры под ключ</div>
+      </a>
+      <a class="partner-pill shop" href="https://floxystore.ru/shop/" target="_blank" rel="noopener">
+        <div class="p-top"><span>FloxyShop</span><span>↗</span></div>
+        <div class="p-sub">Звёзды, Robux, ИИ выгодно</div>
+      </a>
+    </div>
+  </div>
+  <script>
+  (function(){
+    if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+    const BUILTIN = [
+      { id:'ny', title:'Новый год', m:1, d:1, cat:'holiday', color:'#5ac8fa' },
+      { id:'feb23', title:'23 февраля', m:2, d:23, cat:'holiday', color:'#818cf8' },
+      { id:'spring', title:'Весна', m:3, d:1, cat:'season', color:'#30d158' },
+      { id:'mar8', title:'8 марта', m:3, d:8, cat:'holiday', color:'#ff6482' },
+      { id:'may1', title:'1 мая', m:5, d:1, cat:'holiday', color:'#a3e635' },
+      { id:'may9', title:'9 мая', m:5, d:9, cat:'holiday', color:'#ff6961' },
+      { id:'summer', title:'Лето', m:6, d:1, cat:'season', color:'#ffd60a' },
+      { id:'autumn', title:'Осень', m:9, d:1, cat:'season', color:'#ff9f0a' },
+      { id:'winter', title:'Зима', m:12, d:1, cat:'season', color:'#70d7ff' }
+    ];
+    function load(k,fb){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):fb; }catch(e){ return fb; } }
+    function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+    let custom = load('dd_custom_v2', []);
+    let pinnedId = load('dd_pin_v2', 'summer');
+    let filter = 'all';
+
+    function nextTarget(ev, now){
+      if(ev.cat==='custom' && !ev.rec && ev.y) return new Date(ev.y, ev.m-1, ev.d, 0, 0, 0);
+      let t = new Date(now.getFullYear(), ev.m-1, ev.d, 0, 0, 0);
+      if(t <= now) t = new Date(now.getFullYear()+1, ev.m-1, ev.d, 0, 0, 0);
+      return t;
+    }
+    function decl(n, f){ const a=Math.abs(n)%100, b=a%10; if(a>10&&a<20) return f[2]; if(b>1&&b<5) return f[1]; if(b===1) return f[0]; return f[2]; }
+
+    function render(){
+      const now = new Date();
+      const all = [...BUILTIN, ...custom].map(ev=>{
+        const target = nextTarget(ev, now);
+        const ms = Math.max(0, target - now);
+        return { ...ev, target, ms, days:Math.floor(ms/86400000), h:Math.floor((ms%86400000)/3600000), m2:Math.floor((ms%3600000)/60000), s:Math.floor((ms%60000)/1000) };
+      }).sort((a,b)=>a.ms-b.ms);
+
+      const hero = all.find(x=>x.id===pinnedId) || all[0];
+      document.getElementById('heroCard').innerHTML = `
+        <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;">Закреплено • ${hero.target.toLocaleDateString('ru-RU')}</div>
+        <div style="font-size:21px;font-weight:700;margin-bottom:8px;">До события «${hero.title}»</div>
+        <div class="hero-days" style="color:${hero.color};">${hero.days} <span style="font-size:20px;font-weight:600;color:#fff;">${decl(hero.days,['день','дня','дней'])}</span></div>
+        <div class="hms">
+          <div class="hms-box"><div class="hms-val">${String(hero.h).padStart(2,'0')}</div><div class="hms-lbl">часов</div></div>
+          <div class="hms-box"><div class="hms-val">${String(hero.m2).padStart(2,'0')}</div><div class="hms-lbl">минут</div></div>
+          <div class="hms-box"><div class="hms-val">${String(hero.s).padStart(2,'0')}</div><div class="hms-lbl">секунд</div></div>
+        </div>`;
+
+      const shown = filter==='all' ? all : all.filter(x=>x.cat===filter);
+      const list = document.getElementById('eventList');
+      list.innerHTML = shown.length ? shown.map(ev=>`
+        <div class="glass ev-card ${ev.id===hero.id?'pinned':''}" data-pin="${ev.id}">
+          <div>
+            <div style="font-weight:600;font-size:15px;">${ev.title}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${ev.target.toLocaleDateString('ru-RU')}</div>
+          </div>
+          <div style="text-align:right;display:flex;align-items:center;gap:8px;">
+            <div>
+              <div style="font-size:19px;font-weight:700;color:${ev.color};font-variant-numeric:tabular-nums;">${ev.days} дн.</div>
+              <div style="font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;">${String(ev.h).padStart(2,'0')}:${String(ev.m2).padStart(2,'0')}:${String(ev.s).padStart(2,'0')}</div>
+            </div>
+            ${ev.cat==='custom'?`<button data-del="${ev.id}" class="ios-btn ios-btn-danger" style="padding:5px 9px;font-size:12px;">✕</button>`:''}
+          </div>
+        </div>`).join('') : '<div style="text-align:center;color:var(--muted);padding:18px;font-size:13px;">Нет своих дат</div>';
+
+      list.querySelectorAll('[data-pin]').forEach(el=>el.onclick=(e)=>{ if(e.target.dataset.del) return; pinnedId=el.dataset.pin; save('dd_pin_v2',pinnedId); render(); });
+      list.querySelectorAll('[data-del]').forEach(b=>b.onclick=(e)=>{ e.stopPropagation(); custom=custom.filter(x=>x.id!==b.dataset.del); save('dd_custom_v2',custom); render(); });
+    }
+
+    document.querySelectorAll('#filterPills .pill').forEach(b=>b.onclick=()=>{
+      document.querySelectorAll('#filterPills .pill').forEach(x=>x.classList.remove('active')); b.classList.add('active'); filter=b.dataset.f; render();
+    });
+    document.getElementById('addEvBtn').onclick = ()=>{
+      const title=document.getElementById('evTitle').value.trim(), dt=document.getElementById('evDate').value;
+      if(!title||!dt) return;
+      const [y,m,d]=dt.split('-').map(Number), id='c_'+Date.now();
+      custom.push({ id, title, y, m, d, rec:document.getElementById('evRec').checked, cat:'custom', color:'#bf5af2' });
+      save('dd_custom_v2',custom); pinnedId=id; save('dd_pin_v2',pinnedId); document.getElementById('evTitle').value=''; render();
+    };
+    render(); setInterval(render, 1000);
+  })();
+  </script>
+</body>
+</html>

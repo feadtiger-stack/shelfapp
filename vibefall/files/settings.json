@@ -1,0 +1,17 @@
+{
+  "BatterySaverFps": true,
+  "Count": 66,
+  "CustomImagePath": "",
+  "Enabled": true,
+  "FpsLimit": 60,
+  "MaxSize": 29,
+  "MinSize": 14,
+  "MouseInteract": true,
+  "Opacity": 0.88,
+  "ParticleType": "snow",
+  "PauseFullscreen": true,
+  "PlacementMode": "wallpaper",
+  "Speed": 1,
+  "Wind": 0.22,
+  "AllMonitors": true
+}

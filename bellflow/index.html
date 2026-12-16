@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BellFlow — shelfapp.ru</title>
+  <meta name="description" content="Живой таймер до звонка, виджеты 2×2 / 4×2 / 4×4 на экран блокировки, 4 игры на перемену. Android APK и iPhone.">
+  <meta name="theme-color" content="#0a1020">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="shelfapp.ru">
+  <meta property="og:title" content="BellFlow v0.9 — расписание уроков и виджеты | shelfapp.ru">
+  <meta property="og:description" content="Живой таймер до звонка, виджеты 2×2 / 4×2 / 4×4 на экран блокировки, 4 игры на перемену. Android APK и iPhone.">
+  <meta property="og:url" content="https://shelfapp.ru/bellflow/">
+  <meta property="og:image" content="https://shelfapp.ru/assets/icons/bellflow.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="BellFlow v0.9 — расписание уроков и виджеты | shelfapp.ru">
+  <meta name="twitter:description" content="Живой таймер до звонка, виджеты 2×2 / 4×2 / 4×4 на экран блокировки, 4 игры на перемену. Android APK и iPhone.">
+  <meta name="twitter:image" content="https://shelfapp.ru/assets/icons/bellflow.png">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+  <div class="wrap">
+    <a class="promo-ticker" href="https://floxystore.ru/" target="_blank" rel="noopener">
+      <span class="promo-track"><span class="promo-seg"><span><b>floxystore.ru</b> — сайты, игры, победа!</span><span>•</span><span>Создание сайтов и игр под ключ</span><span>•</span><span><b>floxystore.ru</b> — идея → запуск → победа!</span><span>•</span></span><span class="promo-seg" aria-hidden="true"><span><b>floxystore.ru</b> — сайты, игры, победа!</span><span>•</span><span>Создание сайтов и игр под ключ</span><span>•</span><span><b>floxystore.ru</b> — идея → запуск → победа!</span><span>•</span></span></span>
+    </a>
+    <header class="topbar">
+      <a class="logo" href="../"><span class="logo-sq"><img src="../assets/icons/shelfapp.png" alt="shelfapp.ru"></span>shelfapp.ru</a>
+      <a class="btn btn-glass" href="../" style="padding:7px 14px;font-size:13px;">← Каталог</a>
+    </header>
+
+    <div class="app-head" style="margin-bottom:18px;justify-content:space-between;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="app-ico" style="width:68px;height:68px;border-radius:18px;"><img src="../assets/icons/bellflow.png" alt="BellFlow"></div>
+        <div>
+          <h1 style="margin:0 0 4px;font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-0.02em;">BellFlow<span class="ver-pill">v0.9</span></h1>
+          <div style="color:var(--muted);font-size:15px;">Расписание уроков, виджеты и мини-игры</div>
+        </div>
+      </div>
+      <button class="btn btn-glass" id="archiveToggleBtn" type="button">Архив версий (2) ▾</button>
+    </div>
+    
+    <div class="box archive-panel" id="archivePanel">
+      <h2>Архив версий BellFlow</h2>
+      <div class="update-note"><b>Важно при обновлении:</b> чтобы обновить приложение до новой версии, сначала удалите старую версию с устройства, а затем скачайте и установите новую.</div>
+      <div class="ver-list">
+              <div class="ver-row">
+                <div class="ver-row-left">
+                  <span class="ver-tag latest">v0.9 • Актуальная</span>
+                  <span class="ver-plat">Android • iPhone</span>
+                  <span class="ver-note">Виджеты на экран блокировки с фонами (Горы, Океан, Луна) + новый Scriptable и iPhone HTML</span>
+                </div>
+                <button class="btn btn-primary ver-dl ver-open-modal" type="button" data-vmodal="vm_0">Посмотреть</button>
+              </div>
+              <div class="ver-row">
+                <div class="ver-row-left">
+                  <span class="ver-tag">v0.8</span>
+                  <span class="ver-plat">Android • iPhone</span>
+                  <span class="ver-note">Расписание, виджеты, 4 мини-игры и веб-версия для iPhone</span>
+                </div>
+                <button class="btn btn-primary ver-dl ver-open-modal" type="button" data-vmodal="vm_1">Посмотреть</button>
+              </div></div>
+    </div>
+    
+              <div class="ver-modal-backdrop" id="vm_0">
+                <div class="ver-modal" role="dialog" aria-modal="true">
+                  <div class="ver-modal-head">
+                    <h3>BellFlow v0.9 — куда установить</h3>
+                    <button class="ver-modal-close" type="button" data-vclose="vm_0">✕</button>
+                  </div>
+                  <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую версию с устройства, а затем установите новую.</div>
+                  
+                  <div class="ver-plat-card">
+                    <h4>Android (APK)</h4>
+                    <p>Откройте <code>.apk</code> на телефоне и разрешите установку из браузера.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="./files/BellFlow_v0.9.apk" download>Скачать v0.9 (.apk)</a>
+                  </div>
+                  <div class="ver-plat-card">
+                    <h4>iPhone — веб-версия (без App Store)</h4>
+                    <p>Откройте <code>shelfapp.ru/Awy1o/</code> в <b>Safari</b> → <b>«Поделиться»</b> → <b>«На экран „Домой“»</b>.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="../Awy1o/">Открыть веб-версию v0.9 →</a>
+                  </div>
+                </div>
+              </div>
+              <div class="ver-modal-backdrop" id="vm_1">
+                <div class="ver-modal" role="dialog" aria-modal="true">
+                  <div class="ver-modal-head">
+                    <h3>BellFlow v0.8 — куда установить</h3>
+                    <button class="ver-modal-close" type="button" data-vclose="vm_1">✕</button>
+                  </div>
+                  <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую версию с устройства, а затем установите новую.</div>
+                  
+                  <div class="ver-plat-card">
+                    <h4>Android (APK)</h4>
+                    <p>Откройте <code>.apk</code> на телефоне и разрешите установку из браузера.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="./files/BellFlow_v0.8.apk" download>Скачать v0.8 (.apk)</a>
+                  </div>
+                  <div class="ver-plat-card">
+                    <h4>iPhone — веб-версия (без App Store)</h4>
+                    <p>Откройте <code>shelfapp.ru/Awy1o/</code> в <b>Safari</b> → <b>«Поделиться»</b> → <b>«На экран „Домой“»</b>.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="../Awy1o/">Открыть веб-версию v0.8 →</a>
+                  </div>
+                </div>
+              </div>
+
+    <div class="detail-grid">
+      <div>
+        <div class="box">
+          <h2>О приложении</h2>
+          <p style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 16px;">Текущий урок, отсчёт до звонка, виджеты на главный экран и экран блокировки (Android и Scriptable для iPhone), плюс 4 игры на перемену.</p>
+          <ul class="feat-list"><li>Живой статус: текущий урок, перемена, прогресс-бар и конец занятий</li><li>Android: виджеты 2×2, 4×2, 4×4 на рабочий стол и экран блокировки</li><li>iPhone: полноценная веб-копия (/Awy1o/) + готовый скрипт для Scriptable на экран блокировки</li><li>4 мини-игры на перемену: Реакция, Крестики-нолики, Математика 30с, Найди пары</li></ul>
+        </div>
+      </div>
+      <div>
+      <div class="box">
+        <h2>Android — APK и виджеты</h2>
+        <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">Нативное приложение (актуальная версия <b>v0.9</b>) с живыми виджетами 2×2, 4×2 и 4×4.</p>
+        <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую версию с телефона, а затем установите новую.</div>
+        <a class="btn btn-primary" href="./files/BellFlow.apk" download style="width:100%;margin-bottom:14px;">Скачать BellFlow v0.9 (.apk)</a>
+        <h3>1. Виджет на главный экран</h3>
+        <ol class="steps">
+          <li>Установите <code>BellFlow.apk</code> и заполните расписание.</li>
+          <li>Зажмите пустое место на рабочем столе → <b>Виджеты</b> → выберите <b>BellFlow</b> (2×2, 4×2 или 4×4).</li>
+          <li>На Xiaomi / Redmi / POCO включите <b>Автозапуск</b> и уберите ограничение батареи для BellFlow, чтобы таймер обновлялся точно.</li>
+        </ol>
+        <h3>2. Виджет на экран блокировки Android</h3>
+        <ol class="steps">
+          <li><b>Samsung (One UI):</b> Настройки → Экран блокировки → Виджеты (или модуль <b>Good Lock → LockStar</b>) → добавьте виджет <b>BellFlow</b>.</li>
+          <li><b>Android 14–16 / Pixel / HyperOS:</b> Настройки → Экран блокировки → <b>Виджеты на экране блокировки</b> → включите и выберите <b>BellFlow</b> (на некоторых оболочках доступно свайпом влево по экрану блокировки).</li>
+        </ol>
+      </div>
+      <div class="box">
+        <span class="web-badge">Веб-версия • iPhone (без App Store)</span>
+        <h2>iPhone — веб-приложение и виджет Scriptable</h2>
+        <p style="color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 12px;">Полноценная веб-версия открывается прямо в браузере (<code>shelfapp.ru/Awy1o/</code>) — работает на весь экран, хранит расписание и запускается с рабочего стола как обычное приложение.</p>
+        <a class="btn btn-primary" href="../Awy1o/" style="width:100%;margin-bottom:10px;">Открыть веб-версию →</a>
+        <h3>Виджет на главный экран и экран блокировки через Scriptable</h3>
+        <ol class="steps">
+          <li>Установите бесплатное приложение <b>Scriptable</b> из App Store.</li>
+          <li>Нажмите кнопку <b>«Скопировать скрипт»</b> ниже, откройте Scriptable → нажмите <b>«+»</b> сверху справа → вставьте код и назовите скрипт <code>BellFlow</code>.</li>
+          <li>Отредактируйте свои предметы в блоке <code>SCHEDULE</code> в самом начале скрипта.</li>
+          <li><b>На экран блокировки iPhone:</b> зажмите экран блокировки → <b>Настроить</b> → <b>Экран блокировки</b> → нажмите на область виджетов под часами → выберите <b>Scriptable</b> (прямоугольный) → нажмите на него и выберите скрипт <code>BellFlow</code>.</li>
+          <li><b>На главный экран iPhone:</b> зажмите экран → «+» → <b>Scriptable</b> → размер Small или Medium → выберите скрипт <code>BellFlow</code>.</li>
+        </ol>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="btn btn-glass" id="copyScriptBtn" style="flex:2;">Скопировать скрипт для Scriptable</button>
+          <a class="btn btn-glass" href="./files/BellFlow_Scriptable.js" download style="flex:1;">Скачать .js</a>
+        </div>
+      </div></div>
+    </div>
+
+
+    <a class="tg-card" href="https://t.me/shelfapp_family" target="_blank" rel="noopener">
+      <div>
+        <span class="tg-badge">Telegram-канал</span>
+        <div class="tg-title">t.me/shelfapp_family</div>
+        <p class="tg-desc">Первыми выкладываем новые приложения и свежие версии. Здесь можно оставлять отзывы и покупать рекламу.</p>
+      </div>
+      <span class="tg-arrow">↗</span>
+    </a>
+    <section class="partners-grid" aria-label="Партнёры">
+      <a class="partner-card" href="https://floxystore.ru/" target="_blank" rel="noopener">
+        <div>
+          <span class="partner-badge">Студия</span>
+          <div class="partner-title">FloxyStore — floxystore.ru</div>
+          <p class="partner-desc">Сайты, игры, победа! Создание сайтов, игр и проектов под ключ.</p>
+        </div>
+        <span class="partner-arrow">↗</span>
+      </a>
+      <a class="partner-card shop" href="https://floxystore.ru/shop/" target="_blank" rel="noopener">
+        <div>
+          <span class="partner-badge">Магазин</span>
+          <div class="partner-title">FloxyShop — floxystore.ru/shop/</div>
+          <p class="partner-desc">Telegram Stars (звёзды), Robux, ИИ-подписки и игровые товары по выгодным ценам.</p>
+        </div>
+        <span class="partner-arrow">↗</span>
+      </a>
+    </section>
+
+    <footer class="footer">
+      <span>shelfapp.ru/bellflow/</span>
+      <a href="../" style="color:var(--accent);">Все приложения →</a>
+    </footer>
+  </div>
+  <script>
+    const SC = "// BellFlow \u2014 \u0432\u0438\u0434\u0436\u0435\u0442 \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u044f \u0434\u043b\u044f iPhone (Scriptable)\n// \u0420\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u043d\u0430 \u0413\u043b\u0430\u0432\u043d\u043e\u043c \u044d\u043a\u0440\u0430\u043d\u0435 (Small / Medium) \u0438 \u043d\u0430 \u042d\u043a\u0440\u0430\u043d\u0435 \u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u043a\u0438 (Lock Screen)\n\nconst START_HOUR = 8;\nconst START_MIN = 30;\nconst LESSON_MIN = 45;\nconst BREAK_MIN = 10;\n\nconst SCHEDULE = {\n  1: [\"\u041c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a\u0430\", \"\u0420\u0443\u0441\u0441\u043a\u0438\u0439 \u044f\u0437\u044b\u043a\", \"\u0424\u0438\u0437\u0438\u043a\u0430\", \"\u0418\u0441\u0442\u043e\u0440\u0438\u044f\", \"\u0410\u043d\u0433\u043b\u0438\u0439\u0441\u043a\u0438\u0439\", \"\u0418\u043d\u0444\u043e\u0440\u043c\u0430\u0442\u0438\u043a\u0430\"],\n  2: [\"\u041b\u0438\u0442\u0435\u0440\u0430\u0442\u0443\u0440\u0430\", \"\u041c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a\u0430\", \"\u0425\u0438\u043c\u0438\u044f\", \"\u0411\u0438\u043e\u043b\u043e\u0433\u0438\u044f\", \"\u0424\u0438\u0437\u043a\u0443\u043b\u044c\u0442\u0443\u0440\u0430\"],\n  3: [\"\u0424\u0438\u0437\u0438\u043a\u0430\", \"\u0418\u043d\u0444\u043e\u0440\u043c\u0430\u0442\u0438\u043a\u0430\", \"\u0420\u0443\u0441\u0441\u043a\u0438\u0439 \u044f\u0437\u044b\u043a\", \"\u0413\u0435\u043e\u0433\u0440\u0430\u0444\u0438\u044f\", \"\u0410\u043d\u0433\u043b\u0438\u0439\u0441\u043a\u0438\u0439\"],\n  4: [\"\u041c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a\u0430\", \"\u0418\u0441\u0442\u043e\u0440\u0438\u044f\", \"\u041b\u0438\u0442\u0435\u0440\u0430\u0442\u0443\u0440\u0430\", \"\u0425\u0438\u043c\u0438\u044f\", \"\u0424\u0438\u0437\u043a\u0443\u043b\u044c\u0442\u0443\u0440\u0430\"],\n  5: [\"\u0420\u0443\u0441\u0441\u043a\u0438\u0439 \u044f\u0437\u044b\u043a\", \"\u041c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a\u0430\", \"\u0411\u0438\u043e\u043b\u043e\u0433\u0438\u044f\", \"\u0413\u0435\u043e\u0433\u0440\u0430\u0444\u0438\u044f\", \"\u0410\u043d\u0433\u043b\u0438\u0439\u0441\u043a\u0438\u0439\"],\n  6: [\"\u0418\u043d\u0444\u043e\u0440\u043c\u0430\u0442\u0438\u043a\u0430\", \"\u041c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a\u0430\", \"\u0424\u0438\u0437\u0438\u043a\u0430\"]\n};\n\nfunction fmt(m) {\n  return String(Math.floor(m / 60)).padStart(2, \"0\") + \":\" + String(m % 60).padStart(2, \"0\");\n}\n\nfunction getStatus() {\n  const now = new Date();\n  const lessons = SCHEDULE[now.getDay()] || [];\n  if (!lessons.length) return { badge: \"\u0421\u0432\u043e\u0431\u043e\u0434\u043d\u043e\", title: \"\u0421\u0435\u0433\u043e\u0434\u043d\u044f \u0443\u0440\u043e\u043a\u043e\u0432 \u043d\u0435\u0442\", sub: \"\u041c\u043e\u0436\u043d\u043e \u043e\u0442\u0434\u044b\u0445\u0430\u0442\u044c\" };\n  let cur = START_HOUR * 60 + START_MIN;\n  const slots = lessons.map((name, i) => {\n    const s = cur, e = cur + LESSON_MIN; cur = e + BREAK_MIN;\n    return { idx: i + 1, name, s, e };\n  });\n  const nowM = now.getHours() * 60 + now.getMinutes();\n  if (nowM < slots[0].s) return { badge: \"\u0421\u043a\u043e\u0440\u043e \u0443\u0440\u043e\u043a\", title: slots[0].name, sub: `\u0412 ${fmt(slots[0].s)} (\u0447\u0435\u0440\u0435\u0437 ${slots[0].s - nowM} \u043c\u0438\u043d)` };\n  if (nowM >= slots[slots.length - 1].e) return { badge: \"\u0417\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u043e\", title: \"\u0423\u0440\u043e\u043a\u0438 \u0437\u0430\u043a\u043e\u043d\u0447\u0438\u043b\u0438\u0441\u044c\", sub: \"\u041d\u0430 \u0441\u0435\u0433\u043e\u0434\u043d\u044f \u0432\u0441\u0451\" };\n  for (let i = 0; i < slots.length; i++) {\n    if (nowM >= slots[i].s && nowM < slots[i].e) {\n      const next = slots[i + 1] ? `\u0414\u0430\u043b\u044c\u0448\u0435: ${slots[i + 1].name}` : \"\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0439 \u0443\u0440\u043e\u043a\";\n      return { badge: `\u0423\u0440\u043e\u043a ${slots[i].idx} \u2022 \u0434\u043e ${fmt(slots[i].e)}`, title: slots[i].name, sub: `\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c ${slots[i].e - nowM} \u043c\u0438\u043d \u2022 ${next}` };\n    }\n    if (slots[i + 1] && nowM >= slots[i].e && nowM < slots[i + 1].s) {\n      return { badge: \"\u041f\u0435\u0440\u0435\u043c\u0435\u043d\u0430\", title: `\u0414\u0430\u043b\u044c\u0448\u0435: ${slots[i + 1].name}`, sub: `\u0414\u043e \u0437\u0432\u043e\u043d\u043a\u0430 ${slots[i + 1].s - nowM} \u043c\u0438\u043d (${fmt(slots[i + 1].s)})` };\n    }\n  }\n  return { badge: \"BellFlow\", title: \"\u041e\u0436\u0438\u0434\u0430\u043d\u0438\u0435\", sub: \"\" };\n}\n\nconst THEME = \"mountains\"; // \"mountains\" | \"ocean\" | \"moon\" | \"glass\"\nconst THEMES = {\n  mountains: [\"#2b1a24\", \"#101829\", \"#ff8c5a\"],\n  ocean: [\"#133b4d\", \"#0e1a2b\", \"#5ac8fa\"],\n  moon: [\"#0a0d14\", \"#181e2c\", \"#cbd5e1\"],\n  glass: [\"#18294d\", \"#0c1424\", \"#5ac8fa\"]\n};\nconst th = THEMES[THEME] || THEMES.glass;\n\nconst st = getStatus();\nconst w = new ListWidget();\nw.url = \"https://shelfapp.ru/Awy1o/\";\nw.refreshAfterDate = new Date(Date.now() + 60 * 1000);\n\nif (config.widgetFamily === \"accessoryInline\") {\n  w.addText(`${st.title} \u2022 ${st.badge}`);\n} else if (config.widgetFamily === \"accessoryRectangular\") {\n  const t1 = w.addText(st.badge); t1.font = Font.semiboldSystemFont(11); t1.textOpacity = 0.78;\n  const t2 = w.addText(st.title); t2.font = Font.boldSystemFont(14); t2.lineLimit = 1;\n  const t3 = w.addText(st.sub); t3.font = Font.systemFont(11); t3.lineLimit = 1;\n} else {\n  const g = new LinearGradient();\n  g.colors = [new Color(th[0]), new Color(th[1])];\n  g.locations = [0, 1];\n  w.backgroundGradient = g;\n  w.setPadding(14, 16, 14, 16);\n  const b = w.addText(st.badge.toUpperCase()); b.font = Font.semiboldSystemFont(10); b.textColor = new Color(th[2]);\n  w.addSpacer(4);\n  const t = w.addText(st.title); t.font = Font.boldSystemFont(17); t.textColor = Color.white(); t.lineLimit = 2;\n  w.addSpacer(4);\n  const s = w.addText(st.sub); s.font = Font.systemFont(12); s.textColor = new Color(\"#dbeafe\"); s.lineLimit = 2;\n}\n\nif (config.runsInWidget) Script.setWidget(w);\nelse await w.presentMedium();\nScript.complete();\n";
+    document.getElementById('copyScriptBtn').onclick = () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(SC).catch(()=>{});
+      else { const ta=document.createElement('textarea'); ta.value=SC; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+      document.getElementById('copyScriptBtn').textContent = 'Скрипт скопирован!';
+      setTimeout(()=>document.getElementById('copyScriptBtn').textContent='Скопировать скрипт для Scriptable', 2000);
+    };
+  </script>
+  <script>
+    (function(){
+      var ab = document.getElementById('archiveToggleBtn');
+      var ap = document.getElementById('archivePanel');
+      if(ab && ap){
+        ab.onclick = function(){
+          var open = ap.classList.toggle('open');
+          ab.textContent = (open ? 'Скрыть архив ' : 'Архив версий (2) ') + (open ? '▴' : '▾');
+        };
+      }
+      document.querySelectorAll('.ver-open-modal').forEach(function(btn){
+        btn.onclick = function(){
+          var m = document.getElementById(btn.getAttribute('data-vmodal'));
+          if(m) m.classList.add('open');
+        };
+      });
+      document.querySelectorAll('.ver-modal-backdrop').forEach(function(bg){
+        bg.onclick = function(e){ if(e.target === bg) bg.classList.remove('open'); };
+      });
+      document.querySelectorAll('.ver-modal-close').forEach(function(btn){
+        btn.onclick = function(){
+          var m = document.getElementById(btn.getAttribute('data-vclose'));
+          if(m) m.classList.remove('open');
+        };
+      });
+    })();
+  </script>
+</body>
+</html>

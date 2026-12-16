@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>shelfapp.ru — Полка приложений</title>
+  <meta name="description" content="VibeFall, BellFlow, MarkCalc и DayDrop для Windows 10/11, Android и iPhone без App Store.">
+  <meta name="theme-color" content="#0a1020">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="shelfapp.ru">
+  <meta property="og:title" content="shelfapp.ru — Полка приложений">
+  <meta property="og:description" content="VibeFall, BellFlow, MarkCalc и DayDrop для Windows 10/11, Android и iPhone без App Store.">
+  <meta property="og:url" content="https://shelfapp.ru/">
+  <meta property="og:image" content="https://shelfapp.ru/assets/icons/shelfapp.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="shelfapp.ru — Полка приложений">
+  <meta name="twitter:description" content="VibeFall, BellFlow, MarkCalc и DayDrop для Windows 10/11, Android и iPhone без App Store.">
+  <meta name="twitter:image" content="https://shelfapp.ru/assets/icons/shelfapp.png">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+  <div class="wrap">
+    <a class="promo-ticker" href="https://floxystore.ru/" target="_blank" rel="noopener">
+      <span class="promo-track"><span class="promo-seg"><span><b>floxystore.ru</b> — сайты, игры, победа!</span><span>•</span><span>Создание сайтов и игр под ключ</span><span>•</span><span><b>floxystore.ru</b> — идея → запуск → победа!</span><span>•</span></span><span class="promo-seg" aria-hidden="true"><span><b>floxystore.ru</b> — сайты, игры, победа!</span><span>•</span><span>Создание сайтов и игр под ключ</span><span>•</span><span><b>floxystore.ru</b> — идея → запуск → победа!</span><span>•</span></span></span>
+    </a>
+    <header class="topbar">
+      <a class="logo" href="./"><span class="logo-sq"><img src="./assets/icons/shelfapp.png" alt="shelfapp.ru"></span>shelfapp.ru</a>
+      <span class="topbar-sub" style="font-size:13px;color:var(--muted);font-weight:600;">Windows 10 / 11 • Android • iOS</span>
+    </header>
+
+    <section class="hero">
+      <div class="live-pill"><span class="live-dot"></span>Каталог активен • Windows, Android и веб-версии для iPhone</div>
+      <h1>Полка приложений</h1>
+      <p>Скачивайте версии для Windows 11 и Android или открывайте веб-приложения и виджеты на iPhone.</p>
+      <div class="segmented" id="filters">
+        <button class="fbtn active" data-f="all">Все (4)</button>
+        <button class="fbtn" data-f="win11">Windows 10 / 11</button>
+        <button class="fbtn" data-f="android">Android</button>
+        <button class="fbtn" data-f="ios">iOS</button>
+      </div>
+    </section>
+
+    <main class="grid" id="appGrid">
+      
+      <article class="card" data-plat="win11">
+        <div class="app-head">
+          <div class="app-ico"><img src="./assets/icons/vibefall.png" alt="VibeFall"></div>
+          <div>
+            <h2 class="app-name">VibeFall</h2>
+            <div class="app-slug">shelfapp.ru/vibefall/</div>
+          </div>
+        </div>
+        <p class="app-desc">Снег, лепестки сакуры, осенние листья, дождь, светлячки и свои PNG на рабочем столе Windows 10 и 11. 0% нагрузки при закрытых обоях.</p>
+        <div class="card-live"><span class="live-dot" style="background:#5ac8fa;box-shadow:0 0 8px rgba(90,200,250,0.8);"></span>7 эффектов: снег, сакура, листья, дождь</div>
+        <div class="tags"><span class="tag">Windows 10 / 11</span></div>
+        <a class="btn btn-primary" href="./vibefall/">Открыть →</a>
+      </article>
+      <article class="card" data-plat="android ios">
+        <div class="app-head">
+          <div class="app-ico"><img src="./assets/icons/bellflow.png" alt="BellFlow"></div>
+          <div>
+            <h2 class="app-name">BellFlow</h2>
+            <div class="app-slug">shelfapp.ru/bellflow/</div>
+          </div>
+        </div>
+        <p class="app-desc">Текущий урок, отсчёт до звонка, виджеты на главный экран и экран блокировки (Android и Scriptable для iPhone), плюс 4 игры на перемену.</p>
+        <div class="card-live"><span class="live-dot"></span>Сейчас <b data-live-clock>--:--</b> • таймер и 4 игры</div>
+        <div class="tags"><span class="tag">Android APK</span><span class="tag">Виджеты</span><span class="tag web">Веб-версия • iPhone</span></div>
+        <a class="btn btn-primary" href="./bellflow/">Открыть →</a>
+      </article>
+      <article class="card" data-plat="win11 android ios">
+        <div class="app-head">
+          <div class="app-ico"><img src="./assets/icons/markcalc.png" alt="MarkCalc"></div>
+          <div>
+            <h2 class="app-name">MarkCalc</h2>
+            <div class="app-slug">shelfapp.ru/markcalc/</div>
+          </div>
+        </div>
+        <p class="app-desc">Просто введи свой средний балл и цель — приложение сразу покажет все комбинации оценок (пятёрки, контрольные ×2, смешанные 5+4).</p>
+        <div class="card-live"><span class="live-dot" style="background:#30d158;"></span>Комбинации «5» и «4» за 1 клик</div>
+        <div class="tags"><span class="tag">Windows 10 / 11</span><span class="tag">Android</span><span class="tag web">Веб-версия • iPhone</span></div>
+        <a class="btn btn-primary" href="./markcalc/">Открыть →</a>
+      </article>
+      <article class="card" data-plat="win11 android ios">
+        <div class="app-head">
+          <div class="app-ico"><img src="./assets/icons/daydrop.png" alt="DayDrop"></div>
+          <div>
+            <h2 class="app-name">DayDrop</h2>
+            <div class="app-slug">shelfapp.ru/daydrop/</div>
+          </div>
+        </div>
+        <p class="app-desc">Живой отсчёт до лета, осени, зимы, весны, 23 февраля, 8 марта, 9 мая, Нового года и ваших личных событий с закреплением главной даты.</p>
+        <div class="card-live"><span class="live-dot" style="background:#ff9f0a;box-shadow:0 0 8px rgba(255,159,10,0.8);"></span>До лета: <b data-live-summer>...</b></div>
+        <div class="tags"><span class="tag">Windows 10 / 11</span><span class="tag">Android</span><span class="tag web">Веб-версия • iPhone</span></div>
+        <a class="btn btn-primary" href="./daydrop/">Открыть →</a>
+      </article>
+    </main>
+
+
+    <a class="tg-card" href="https://t.me/shelfapp_family" target="_blank" rel="noopener">
+      <div>
+        <span class="tg-badge">Telegram-канал</span>
+        <div class="tg-title">t.me/shelfapp_family</div>
+        <p class="tg-desc">Первыми выкладываем новые приложения и свежие версии. Здесь можно оставлять отзывы и покупать рекламу.</p>
+      </div>
+      <span class="tg-arrow">↗</span>
+    </a>
+    <section class="partners-grid" aria-label="Партнёры">
+      <a class="partner-card" href="https://floxystore.ru/" target="_blank" rel="noopener">
+        <div>
+          <span class="partner-badge">Студия</span>
+          <div class="partner-title">FloxyStore — floxystore.ru</div>
+          <p class="partner-desc">Сайты, игры, победа! Создание сайтов, игр и проектов под ключ.</p>
+        </div>
+        <span class="partner-arrow">↗</span>
+      </a>
+      <a class="partner-card shop" href="https://floxystore.ru/shop/" target="_blank" rel="noopener">
+        <div>
+          <span class="partner-badge">Магазин</span>
+          <div class="partner-title">FloxyShop — floxystore.ru/shop/</div>
+          <p class="partner-desc">Telegram Stars (звёзды), Robux, ИИ-подписки и игровые товары по выгодным ценам.</p>
+        </div>
+        <span class="partner-arrow">↗</span>
+      </a>
+    </section>
+
+    <footer class="footer">
+      <span>shelfapp.ru • <a href="https://t.me/shelfapp_family" target="_blank" rel="noopener" style="color:var(--accent);">t.me/shelfapp_family</a></span>
+      <span>Windows 10 / 11 • Android • iOS</span>
+    </footer>
+  </div>
+  <script>
+
+    function updateLiveBadges(){
+      const now = new Date();
+      const hm = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+      document.querySelectorAll('[data-live-clock]').forEach(el => el.textContent = hm);
+      let yr = now.getFullYear();
+      let sum = new Date(yr, 5, 1, 0, 0, 0);
+      if (now >= sum) sum = new Date(yr + 1, 5, 1, 0, 0, 0);
+      const diff = Math.max(0, sum - now);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      document.querySelectorAll('[data-live-summer]').forEach(el => el.textContent = d + ' дн. ' + h + ' ч.');
+    }
+    updateLiveBadges();
+    setInterval(updateLiveBadges, 15000);
+    document.addEventListener('pointermove', e => {
+      const card = e.target.closest('.card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+
+    document.querySelectorAll('#filters .fbtn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#filters .fbtn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const f = b.dataset.f;
+      document.querySelectorAll('#appGrid .card').forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.plat.includes(f)) ? 'flex' : 'none';
+      });
+    }));
+  </script>
+</body>
+</html>
