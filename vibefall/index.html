@@ -4,18 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>VibeFall — shelfapp.ru</title>
-  <meta name="description" content="Снег, сакура, листья, дождь, светлячки, звёзды и свой PNG на рабочем столе Windows. 0% CPU.">
-  <meta name="theme-color" content="#0a1020">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="shelfapp.ru">
-  <meta property="og:title" content="VibeFall v0.8 — живой снег и эффекты на Windows 10/11 | shelfapp.ru">
-  <meta property="og:description" content="Снег, сакура, листья, дождь, светлячки, звёзды и свой PNG на рабочем столе Windows. 0% CPU.">
-  <meta property="og:url" content="https://shelfapp.ru/vibefall/">
-  <meta property="og:image" content="https://shelfapp.ru/assets/icons/vibefall.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="VibeFall v0.8 — живой снег и эффекты на Windows 10/11 | shelfapp.ru">
-  <meta name="twitter:description" content="Снег, сакура, листья, дождь, светлячки, звёзды и свой PNG на рабочем столе Windows. 0% CPU.">
-  <meta name="twitter:image" content="https://shelfapp.ru/assets/icons/vibefall.png">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/site.css">
@@ -35,11 +23,11 @@
       <div style="display:flex;align-items:center;gap:14px;">
         <div class="app-ico" style="width:68px;height:68px;border-radius:18px;"><img src="../assets/icons/vibefall.png" alt="VibeFall"></div>
         <div>
-          <h1 style="margin:0 0 4px;font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-0.02em;">VibeFall<span class="ver-pill">v0.8</span></h1>
-          <div style="color:var(--muted);font-size:15px;">Живые частицы на рабочем столе Windows 10 и 11</div>
+          <h1 style="margin:0 0 4px;font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-0.02em;">VibeFall<span class="ver-pill">v0.9</span></h1>
+          <div style="color:var(--muted);font-size:15px;">Снежинки, сугробы на иконках и эффекты на Windows и Android</div>
         </div>
       </div>
-      <button class="btn btn-glass" id="archiveToggleBtn" type="button">Архив версий (2) ▾</button>
+      <button class="btn btn-glass" id="archiveToggleBtn" type="button">Архив версий (3) ▾</button>
     </div>
     
     <div class="box archive-panel" id="archivePanel">
@@ -48,11 +36,19 @@
       <div class="ver-list">
               <div class="ver-row">
                 <div class="ver-row-left">
-                  <span class="ver-tag latest">v0.8 • Актуальная</span>
+                  <span class="ver-tag latest">v0.9 • Актуальная</span>
+                  <span class="ver-plat">Windows 10 / 11 • Android</span>
+                  <span class="ver-note">6-лучевые снежинки, сугробы на иконках со сметанием + Android APK (оверлей и живые обои)</span>
+                </div>
+                <button class="btn btn-primary ver-dl ver-open-modal" type="button" data-vmodal="vm_0">Посмотреть</button>
+              </div>
+              <div class="ver-row">
+                <div class="ver-row-left">
+                  <span class="ver-tag">v0.8</span>
                   <span class="ver-plat">Windows 10 / 11</span>
                   <span class="ver-note">7 эффектов (снег, сакура, листья, дождь, светлячки, звёзды, PNG) и 0% CPU</span>
                 </div>
-                <button class="btn btn-primary ver-dl ver-open-modal" type="button" data-vmodal="vm_0">Посмотреть</button>
+                <button class="btn btn-primary ver-dl ver-open-modal" type="button" data-vmodal="vm_1">Посмотреть</button>
               </div>
               <div class="ver-row">
                 <div class="ver-row-left">
@@ -60,15 +56,35 @@
                   <span class="ver-plat">Windows 10 / 11</span>
                   <span class="ver-note">Ранняя сборка со снегом и настройками из трея</span>
                 </div>
-                <button class="btn btn-primary ver-dl ver-open-modal" type="button" data-vmodal="vm_1">Посмотреть</button>
+                <button class="btn btn-primary ver-dl ver-open-modal" type="button" data-vmodal="vm_2">Посмотреть</button>
               </div></div>
     </div>
     
               <div class="ver-modal-backdrop" id="vm_0">
                 <div class="ver-modal" role="dialog" aria-modal="true">
                   <div class="ver-modal-head">
-                    <h3>VibeFall v0.8 — куда установить</h3>
+                    <h3>VibeFall v0.9 — куда установить</h3>
                     <button class="ver-modal-close" type="button" data-vclose="vm_0">✕</button>
+                  </div>
+                  <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую версию с устройства, а затем установите новую.</div>
+                  
+                  <div class="ver-plat-card">
+                    <h4>Windows 10 / 11</h4>
+                    <p>Распакуйте архив и запустите <code>Run_VibeFall.bat</code> — соберётся <code>VibeFall.exe</code>.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="./files/VibeFall_v0.9_Win11.zip" download>Скачать v0.9 (.zip)</a>
+                  </div>
+                  <div class="ver-plat-card">
+                    <h4>Android (APK)</h4>
+                    <p>Откройте <code>.apk</code> на телефоне и разрешите установку из браузера.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="./files/VibeFall_v0.9.apk" download>Скачать v0.9 (.apk)</a>
+                  </div>
+                </div>
+              </div>
+              <div class="ver-modal-backdrop" id="vm_1">
+                <div class="ver-modal" role="dialog" aria-modal="true">
+                  <div class="ver-modal-head">
+                    <h3>VibeFall v0.8 — куда установить</h3>
+                    <button class="ver-modal-close" type="button" data-vclose="vm_1">✕</button>
                   </div>
                   <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую версию с устройства, а затем установите новую.</div>
                   
@@ -79,11 +95,11 @@
                   </div>
                 </div>
               </div>
-              <div class="ver-modal-backdrop" id="vm_1">
+              <div class="ver-modal-backdrop" id="vm_2">
                 <div class="ver-modal" role="dialog" aria-modal="true">
                   <div class="ver-modal-head">
                     <h3>VibeFall v0.7 — куда установить</h3>
-                    <button class="ver-modal-close" type="button" data-vclose="vm_1">✕</button>
+                    <button class="ver-modal-close" type="button" data-vclose="vm_2">✕</button>
                   </div>
                   <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую версию с устройства, а затем установите новую.</div>
                   
@@ -99,16 +115,16 @@
       <div>
         <div class="box">
           <h2>О приложении</h2>
-          <p style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 16px;">Снег, лепестки сакуры, осенние листья, дождь, светлячки и свои PNG на рабочем столе Windows 10 и 11. 0% нагрузки при закрытых обоях.</p>
-          <ul class="feat-list"><li>Полная оптимизация под любую Windows 10 (1903+) и Windows 11 (22H2 / 23H2 / 24H2)</li><li>Per-Monitor DPI v2 и поддержка нескольких мониторов (Multi-Monitor)</li><li>Режим «Только на обоях»: 0% CPU при развёрнутых окнах и блокировке экрана (Win+L)</li><li>Авто-пауза в полноэкранных играх и видео + снижение до 30 FPS от батареи</li><li>7 эффектов (снег, сакура, листья, дождь, светлячки, звёзды, свой PNG)</li></ul>
+          <p style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 16px;">Полноценные 6-лучевые снежинки, сакура, осенние листья, дождь и светлячки. Снег и листья накапливаются кучками на иконках и сметаются мышкой или пальцем!</p>
+          <ul class="feat-list"><li>Настоящие кристаллические 6-лучевые снежинки, сакура, осенние листья, дождь, светлячки, звёзды и свой PNG</li><li>Накопление сугробов/листьев на иконках и панели задач — сметаются движением мышки (Windows) или свайпом/встряхиванием (Android)</li><li>Windows 10/11: режим «Только на обоях», 0% CPU за окнами и авто-пауза в играх</li><li>Android: оверлей поверх всех окон ИЛИ только на обоях (Живые обои) — проект VibeFall_Android для сборки APK</li></ul>
         </div>
       </div>
       <div>
           <div class="box">
             <h2>Windows 10 / 11</h2>
-            <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">Работает на любой Windows 10 и Windows 11 — собирается встроенным .NET за 2 секунды. Актуальная версия: <b>v0.8</b>.</p>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">Работает на любой Windows 10 и Windows 11 — собирается встроенным .NET за 2 секунды. Актуальная версия: <b>v0.9</b>.</p>
             <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую папку/версию, а затем скачайте и запустите новую.</div>
-            <a class="btn btn-primary" href="./files/VibeFall_Win11.zip" download style="width:100%;margin-bottom:14px;">Скачать VibeFall v0.8 (.zip)</a>
+            <a class="btn btn-primary" href="./files/VibeFall_Win11.zip" download style="width:100%;margin-bottom:14px;">Скачать VibeFall v0.9 (.zip)</a>
             <ol class="steps">
               <li>Скачайте архив <code>.zip</code> и распакуйте его в любую папку (например, <code>C:\Apps\VibeFall</code>).</li>
               <li>Дважды кликните по файлу <code>Run_VibeFall.bat</code>. Встроенный компилятор .NET Windows 10 / 11 за 2 секунды создаст файл <code>VibeFall.exe</code> и сразу запустит программу.</li>
@@ -118,7 +134,7 @@
           </div>
           <div class="box">
             <h2>iOS</h2>
-            <p style="color:var(--muted);font-size:14px;margin:0;">VibeFall работает на рабочем столе Windows 10 и Windows 11.</p>
+            <p style="color:var(--muted);font-size:14px;margin:0;">VibeFall доступен для Windows 10/11 и Android (готовый VibeFall_v0.9.apk доступен на этой странице).</p>
           </div></div>
     </div>
 
@@ -162,7 +178,7 @@
       if(ab && ap){
         ab.onclick = function(){
           var open = ap.classList.toggle('open');
-          ab.textContent = (open ? 'Скрыть архив ' : 'Архив версий (2) ') + (open ? '▴' : '▾');
+          ab.textContent = (open ? 'Скрыть архив ' : 'Архив версий (3) ') + (open ? '▴' : '▾');
         };
       }
       document.querySelectorAll('.ver-open-modal').forEach(function(btn){

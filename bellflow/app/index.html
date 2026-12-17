@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BellFlow">
+  <meta name="theme-color" content="#080c16">
+  <title>BellFlow</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root {
+  --bg: #080c16;
+  --glass: linear-gradient(155deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04));
+  --glass-hi: linear-gradient(155deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+  --border: rgba(255, 255, 255, 0.16);
+  --text: #f5f7fb;
+  --muted: rgba(235, 240, 255, 0.66);
+  --accent: #5ac8fa;
+  --accent-2: #5e5ce6;
+  --green: #30d158;
+  --orange: #ff9f0a;
+  --red: #ff453a;
+  --radius: 22px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  background: var(--bg); color: var(--text); font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+body.t-violet { --accent: #bf5af2; --accent-2: #5e5ce6; }
+body.t-emerald { --accent: #30d158; --accent-2: #0a84ff; }
+body.t-sunset { --accent: #ff9f0a; --accent-2: #ff375f; }
+
+/* Pure radial gradients — zero filter:blur repaints, 60-120fps on Samsung A25 & iPhone */
+.bg-mesh {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(90,200,250,0.22) 0%, rgba(90,200,250,0) 48%),
+    radial-gradient(circle at 86% 28%, rgba(94,92,230,0.22) 0%, rgba(94,92,230,0) 50%),
+    radial-gradient(circle at 50% 88%, rgba(48,209,88,0.14) 0%, rgba(48,209,88,0) 48%),
+    #080c16;
+}
+body.t-violet .bg-mesh {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(191,90,242,0.24) 0%, rgba(191,90,242,0) 48%),
+    radial-gradient(circle at 86% 28%, rgba(94,92,230,0.24) 0%, rgba(94,92,230,0) 50%),
+    #080c16;
+}
+body.t-emerald .bg-mesh {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(48,209,88,0.22) 0%, rgba(48,209,88,0) 48%),
+    radial-gradient(circle at 86% 28%, rgba(10,132,255,0.22) 0%, rgba(10,132,255,0) 50%),
+    #080c16;
+}
+body.t-sunset .bg-mesh {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(255,159,10,0.24) 0%, rgba(255,159,10,0) 48%),
+    radial-gradient(circle at 86% 28%, rgba(255,55,95,0.20) 0%, rgba(255,55,95,0) 50%),
+    #080c16;
+}
+
+.app {
+  position: relative; z-index: 1;
+  max-width: 480px; margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px calc(env(safe-area-inset-bottom, 16px) + 92px);
+}
+.hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+.hdr-title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+.hdr-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(255,255,255,0.10); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 600; color: var(--text);
+}
+.card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px; margin-bottom: 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 8px 24px rgba(0,0,0,0.26);
+}
+.card-hi { background: var(--glass-hi); border-color: rgba(255,255,255,0.24); }
+.lbl { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: none; border-radius: 14px; padding: 11px 16px;
+  font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer;
+  color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-glass { background: rgba(255,255,255,0.11); border: 1px solid var(--border); color: var(--text); }
+.btn-danger { background: rgba(255,69,58,0.22); border: 1px solid rgba(255,69,58,0.42); color: #ff8a84; }
+.btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 11px; }
+input, select, textarea {
+  width: 100%; background: rgba(12,18,32,0.75); border: 1px solid var(--border);
+  border-radius: 13px; color: var(--text); padding: 11px 12px; font-size: 15px;
+  font-family: var(--font); outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+.row { display: flex; gap: 8px; align-items: center; }
+.row > * { flex: 1; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto; padding: 8px 13px; border-radius: 12px; font-size: 13px; font-weight: 600;
+  background: rgba(255,255,255,0.07); border: 1px solid transparent; color: var(--muted); cursor: pointer;
+}
+.tab.active { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.26); color: #fff; }
+.bar-wrap { height: 7px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; margin-top: 10px; }
+.bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.35s linear; }
+.tnum { font-variant-numeric: tabular-nums; }
+.nav-dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  padding: 8px 14px calc(env(safe-area-inset-bottom, 10px) + 8px);
+  display: flex; justify-content: center; pointer-events: none;
+}
+.nav {
+  pointer-events: auto; width: 100%; max-width: 450px; padding: 6px; border-radius: 24px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+  background: rgba(16, 22, 36, 0.90); border: 1px solid rgba(255,255,255,0.20);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+}
+.nbtn {
+  border: none; background: transparent; color: var(--muted); font-family: var(--font);
+  font-size: 10.5px; font-weight: 600; padding: 8px 2px; border-radius: 18px;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.nbtn.active { background: rgba(255,255,255,0.16); color: #fff; }
+.nbtn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.toast {
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+  background: rgba(20,28,46,0.95); color: #fff; padding: 9px 16px; border-radius: 99px;
+  font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,0.22);
+  opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 90;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<style>
+    .big-timer { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+    .ls-row {
+      display: flex; align-items: flex-start; gap: 11px; padding: 11px 12px;
+      border-radius: 16px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08); margin-bottom: 8px;
+    }
+    .ls-row.now { background: rgba(90,200,250,0.16); border-color: rgba(90,200,250,0.48); }
+    .ls-num {
+      width: 28px; height: 28px; border-radius: 9px; background: rgba(255,255,255,0.11);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; margin-top: 2px;
+    }
+    .ls-meta { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .ls-dur { font-size: 11.5px; color: #8ad8ff; margin-top: 3px; font-weight: 600; }
+    .w-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .w-btn {
+      padding: 12px 10px; border-radius: 15px; background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; text-align: center;
+    }
+    .w-btn.active { background: rgba(90,200,250,0.22); border-color: var(--accent); color: #fff; }
+    .guide-box {
+      padding: 12px; border-radius: 15px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.11); margin-bottom: 8px; font-size: 13px; line-height: 1.5; color: var(--muted);
+    }
+    .guide-box b { color: #fff; }
+    .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gcard { padding: 16px; border-radius: 18px; background: rgba(255,255,255,0.08); border: 1px solid var(--border); cursor: pointer; }
+    .gcard h4 { margin: 0 0 4px; font-size: 15px; }
+    .gcard p { margin: 0; font-size: 12px; color: var(--muted); }
+    .ttt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 260px; margin: 12px auto; }
+    .ttt button { height: 74px; border-radius: 16px; font-size: 30px; font-weight: 800; background: rgba(255,255,255,0.09); border: 1px solid var(--border); color: #fff; cursor: pointer; }
+    .mem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .mem button { height: 58px; border-radius: 14px; font-size: 22px; background: rgba(255,255,255,0.10); border: 1px solid var(--border); color: #fff; cursor: pointer; }
+    .mem button.open { background: rgba(90,200,250,0.28); border-color: var(--accent); }
+    .react-pad { height: 180px; border-radius: 20px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; font-size: 20px; font-weight: 700; cursor: pointer; user-select: none; }
+    .ocr-box {
+      border: 1.5px dashed rgba(90,200,250,0.55); border-radius: 16px; padding: 14px;
+      background: rgba(90,200,250,0.08); margin-bottom: 12px;
+    }
+    .theme-dots { display: flex; gap: 10px; margin-top: 8px; }
+    .tdot { width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); cursor: pointer; }
+    .page { display: none; }
+    .page.active { display: block; }
+    </style>
+<body>
+<div class="bg-mesh"></div>
+<div class="toast" id="toast"></div>
+<div class="app">
+  <div class="hdr">
+    <div>
+      <h1 class="hdr-title">BellFlow</h1>
+      <div class="hdr-sub" id="todayDate">v1.0 • Расписание и таймер</div>
+    </div>
+    <span class="pill tnum" id="liveClock">--:--</span>
+  </div>
+
+  <!-- PAGE 1: HOME (Zero-flicker live updates) -->
+  <section class="page active" id="p-home">
+    <div class="card card-hi" id="statusCard">
+      <div class="lbl" id="stBadge">Сейчас</div>
+      <div style="font-size:21px;font-weight:700;" id="stTitle">Загрузка...</div>
+      <div class="big-timer" id="stTimer">--:--</div>
+      <div style="font-size:13.5px;color:var(--muted);" id="stSub"></div>
+      <div class="bar-wrap"><div class="bar-fill" id="stBar" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <div class="lbl" id="todayLbl">Уроки сегодня</div>
+      <div id="todayList"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: SCHEDULE + PHOTO OCR -->
+  <section class="page" id="p-sched">
+    <div class="card ocr-box">
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px;">📷 Сканер расписания по фото</div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:10px;">
+        Работает сразу с первого открытия — без API-ключей и регистраций. Улучшает фото, сам находит дни недели, предметы и кабинеты.
+      </div>
+      <input type="file" id="ocrInput" accept="image/*" style="display:none;">
+      <div class="row">
+        <button class="btn" id="ocrPickBtn" type="button">📷 Выбрать фото расписания</button>
+      </div>
+      <div id="ocrStatus" style="font-size:12.5px;color:#8ad8ff;margin-top:8px;display:none;"></div>
+      <div id="ocrPreview" style="display:none;margin-top:10px;">
+        <div class="lbl" id="ocrPrevLbl">Распознанные уроки (можно подправить):</div>
+        <textarea id="ocrResult" rows="6" placeholder="Каждый урок с новой строки"></textarea>
+        <div class="row" style="margin-top:8px;">
+          <button class="btn" id="ocrApplyBtn" type="button">✅ Применить</button>
+          <button class="btn btn-glass" id="ocrCancelBtn" type="button">Отмена</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" id="dayTabs"></div>
+    <div class="card">
+      <div class="lbl" id="editDayLbl">Уроки</div>
+      <div id="editList"></div>
+      <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,0.10);padding-top:12px;">
+        <div class="lbl">Добавить урок</div>
+        <input id="inName" placeholder="Предмет (например, Математика)" style="margin-bottom:8px;">
+        <div class="row" style="margin-bottom:8px;">
+          <input id="inRoom" placeholder="Кабинет (204)">
+          <input id="inDur" type="number" min="15" max="120" value="45" placeholder="Урок (мин)">
+          <input id="inBrk" type="number" min="0" max="60" value="10" placeholder="Перемена">
+        </div>
+        <button class="btn" style="width:100%;" id="addLessonBtn" type="button">+ Добавить урок</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: BELLS (Separate bell schedule line preserved) -->
+  <section class="page" id="p-bells">
+    <div class="card">
+      <div class="lbl">Общее расписание звонков</div>
+      <div class="row" style="margin-bottom:8px;">
+        <div><div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Начало 1 урока</div><input id="bStart" type="time" value="08:30"></div>
+        <div><div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Урок (мин)</div><input id="bDur" type="number" min="20" max="90" value="45"></div>
+        <div><div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Перемена (мин)</div><input id="bBrk" type="number" min="5" max="40" value="10"></div>
+      </div>
+      <button class="btn" style="width:100%;" id="saveBellsBtn" type="button">Применить ко всем урокам</button>
+    </div>
+    <div class="card">
+      <div class="lbl">Сетка звонков</div>
+      <div id="bellsPreview"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: WIDGETS + ANDROID/IPHONE GUIDE -->
+  <section class="page" id="p-widgets">
+    <div class="card">
+      <div class="lbl">Фон виджетов (2×2 • 4×2 • 4×4)</div>
+      <div class="w-grid" id="wBgGrid">
+        <button class="w-btn" data-wbg="glass" type="button">Матовое стекло</button>
+        <button class="w-btn" data-wbg="mountains" type="button">Горы</button>
+        <button class="w-btn" data-wbg="ocean" type="button">Океан</button>
+        <button class="w-btn" data-wbg="moon" type="button">Луна</button>
+      </div>
+      <div class="lbl">Цветовая тема приложения</div>
+      <div class="theme-dots">
+        <button class="tdot" data-th="sky" style="background:linear-gradient(135deg,#5ac8fa,#5e5ce6);" type="button"></button>
+        <button class="tdot" data-th="violet" style="background:linear-gradient(135deg,#bf5af2,#5e5ce6);" type="button"></button>
+        <button class="tdot" data-th="emerald" style="background:linear-gradient(135deg,#30d158,#0a84ff);" type="button"></button>
+        <button class="tdot" data-th="sunset" style="background:linear-gradient(135deg,#ff9f0a,#ff375f);" type="button"></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lbl">Как поставить виджет на разные телефоны</div>
+      <div class="guide-box">
+        <b>Samsung Galaxy (One UI 6 / 7):</b><br>
+        • <b>Рабочий стол:</b> зажмите пустое место → «Виджеты» → <b>BellFlow</b> (2×2, 4×2 или 4×4).<br>
+        • <b>Экран блокировки:</b> Samsung скрывает сторонние виджеты на экране блокировки по умолчанию. Чтобы добавить туда BellFlow, установите официальный <b>Good Lock → LockStar</b> из Galaxy Store и добавьте виджет BellFlow внутри LockStar.
+      </div>
+      <div class="guide-box">
+        <b>Xiaomi / Redmi / Poco (HyperOS / MIUI):</b><br>
+        • <b>Рабочий стол:</b> сдвиньте два пальца на экране → «Виджеты» → внизу «Приложения с виджетами Android» → <b>BellFlow</b>.<br>
+        • <b>Экран блокировки:</b> HyperOS не поддерживает сторонние виджеты на экране блокировки (только на рабочем столе).
+      </div>
+      <div class="guide-box">
+        <b>Google Pixel / Nothing / чистый Android:</b><br>
+        • Зажмите рабочий стол → «Виджеты» → <b>BellFlow</b>. На Android 15+ на поддерживаемых устройствах и планшетах виджет доступен и на экране блокировки.
+      </div>
+      <div class="guide-box">
+        <b>iPhone (iOS):</b><br>
+        • Скачайте бесплатный <b>Scriptable</b> из App Store, вставьте скрипт <code>BellFlow_Scriptable.js</code> с сайта <code>shelfapp.ru/bellflow/</code> — виджет работает и на главном экране, и на экране блокировки!
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: GAMES -->
+  <section class="page" id="p-games">
+    <div id="gameMenu" class="game-grid">
+      <div class="gcard" data-g="react"><h4>⚡ Реакция</h4><p>Нажми при смене цвета</p></div>
+      <div class="gcard" data-g="ttt"><h4>⭕ Крестики-нолики</h4><p>Против умного бота</p></div>
+      <div class="gcard" data-g="math"><h4>🧮 Математика 30с</h4><p>Устный счёт на время</p></div>
+      <div class="gcard" data-g="mem"><h4>🃏 Найди пары</h4><p>16 карт на память</p></div>
+    </div>
+    <div id="gameStage" class="card" style="display:none;"></div>
+  </section>
+</div>
+
+<div class="nav-dock">
+  <nav class="nav">
+    <button class="nbtn active" data-p="home" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Главная</button>
+    <button class="nbtn" data-p="sched" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>Уроки</button>
+    <button class="nbtn" data-p="bells" type="button"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Звонки</button>
+    <button class="nbtn" data-p="widgets" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Виджеты</button>
+    <button class="nbtn" data-p="games" type="button"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>Игры</button>
+  </nav>
+</div>
+
+<script>
+const DAYS = ["Пн","Вт","Ср","Чт","Пт","Сб"];
+const FULL_DAYS = ["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+const DEF_SCHED = {
+  0: [{n:"Математика",r:"204",d:45,b:10},{n:"Русский язык",r:"112",d:45,b:10},{n:"Физика",r:"312",d:45,b:15},{n:"История",r:"215",d:45,b:10},{n:"Английский язык",r:"108",d:45,b:0}],
+  1: [{n:"Литература",r:"119",d:45,b:10},{n:"Математика",r:"204",d:45,b:10},{n:"Химия",r:"305",d:45,b:15},{n:"Биология",r:"301",d:45,b:10},{n:"Физкультура",r:"Спортзал",d:45,b:0}],
+  2: [{n:"Физика",r:"312",d:45,b:10},{n:"Информатика",r:"208",d:45,b:10},{n:"Русский язык",r:"112",d:45,b:15},{n:"География",r:"210",d:45,b:10},{n:"Английский язык",r:"108",d:45,b:0}],
+  3: [{n:"Математика",r:"204",d:45,b:10},{n:"История",r:"215",d:45,b:10},{n:"Литература",r:"119",d:45,b:15},{n:"Химия",r:"305",d:45,b:10},{n:"Физкультура",r:"Спортзал",d:45,b:0}],
+  4: [{n:"Русский язык",r:"112",d:45,b:10},{n:"Математика",r:"204",d:45,b:10},{n:"Биология",r:"301",d:45,b:15},{n:"География",r:"210",d:45,b:10},{n:"Английский язык",r:"108",d:45,b:0}],
+  5: [{n:"Информатика",r:"208",d:45,b:10},{n:"Математика",r:"204",d:45,b:10},{n:"Физика",r:"312",d:45,b:0}]
+};
+
+let state = JSON.parse(localStorage.getItem("bellflow_v10") || "null");
+if (!state) {
+  state = { start: "08:30", dur: 45, brk: 10, theme: "sky", wbg: "glass", sched: DEF_SCHED };
+}
+let selDay = Math.min(5, Math.max(0, (new Date().getDay() + 6) % 7));
+let lastTodayKey = "";
+let activeGameTimer = null;
+
+function save() {
+  localStorage.setItem("bellflow_v10", JSON.stringify(state));
+  syncAndroidWidget();
+}
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove("show"), 2000);
+}
+function toMin(hhmm) {
+  const [h, m] = (hhmm || "08:30").split(":").map(Number);
+  return (h || 8) * 60 + (m || 30);
+}
+function fmtM(m) {
+  const hh = Math.floor(m / 60) % 24, mm = m % 60;
+  return String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0");
+}
+function computeSlots(dayIdx) {
+  const list = state.sched[dayIdx] || [];
+  let cur = toMin(state.start);
+  return list.map((it, idx) => {
+    const dur = Number(it.d) || state.dur || 45;
+    const brk = (idx === list.length - 1) ? 0 : (it.b !== undefined ? Number(it.b) : (state.brk || 10));
+    const s = cur, e = cur + dur;
+    cur = e + brk;
+    return { idx: idx + 1, n: it.n, r: it.r || "", d: dur, b: brk, s, e };
+  });
+}
+function syncAndroidWidget() {
+  try {
+    if (window.AndroidBridge && window.AndroidBridge.saveSchedule) {
+      const simple = {};
+      for (let d = 0; d < 6; d++) {
+        simple[d + 1] = computeSlots(d).map(x => ({ name: x.n, room: x.r, start: fmtM(x.s), end: fmtM(x.e), dur: x.d, brk: x.b }));
+      }
+      window.AndroidBridge.saveSchedule(JSON.stringify({ start: state.start, dur: state.dur, brk: state.brk, wbg: state.wbg, days: simple }));
+    }
+  } catch (e) {}
+}
+
+// ZERO-FLICKER Home updater: only touches textContent & width, rebuilds list only when active lesson changes
+function tickHome(forceRebuild) {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const ss = String(now.getSeconds()).padStart(2, "0");
+  document.getElementById("liveClock").textContent = hh + ":" + mm;
+  document.getElementById("todayDate").textContent = FULL_DAYS[now.getDay()] + " • v1.0";
+
+  const dow = now.getDay();
+  const dayIdx = (dow === 0) ? -1 : dow - 1;
+  const slots = dayIdx >= 0 ? computeSlots(dayIdx) : [];
+  const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
+  let badge = "Свободно", title = "Сегодня уроков нет", timer = "Отдых", sub = "Хорошего дня!", pct = 0, activeIdx = -1;
+  if (slots.length) {
+    const firstS = slots[0].s * 60, lastE = slots[slots.length - 1].e * 60;
+    if (nowSec < firstS) {
+      const left = firstS - nowSec;
+      badge = "До 1 урока"; title = slots[0].n;
+      timer = fmtLeft(left); sub = "Начало в " + fmtM(slots[0].s) + " • Идёт " + slots[0].d + " мин";
+      pct = 0;
+    } else if (nowSec >= lastE) {
+      badge = "Уроки закончились"; title = "Можно отдыхать"; timer = "Готово";
+      sub = "Последний звонок был в " + fmtM(slots[slots.length - 1].e); pct = 100;
+    } else {
+      for (let i = 0; i < slots.length; i++) {
+        const sl = slots[i];
+        const sSec = sl.s * 60, eSec = sl.e * 60;
+        if (nowSec >= sSec && nowSec < eSec) {
+          activeIdx = i;
+          badge = "Идёт урок " + sl.idx;
+          title = sl.n + (sl.r ? " · каб. " + sl.r : "");
+          timer = fmtLeft(eSec - nowSec);
+          const next = slots[i + 1];
+          sub = "Идёт " + sl.d + " мин • Перемена после: " + sl.b + " мин" + (next ? " • Далее: " + next.n : "");
+          pct = Math.min(100, Math.max(0, ((nowSec - sSec) / (eSec - sSec)) * 100));
+          break;
+        }
+        if (i + 1 < slots.length && nowSec >= eSec && nowSec < slots[i + 1].s * 60) {
+          const ns = slots[i + 1];
+          badge = "Перемена (" + sl.b + " мин)";
+          title = "Далее: " + ns.n;
+          timer = fmtLeft(ns.s * 60 - nowSec);
+          sub = "Урок " + ns.idx + " начнётся в " + fmtM(ns.s) + (ns.r ? " · каб. " + ns.r : "");
+          pct = Math.min(100, Math.max(0, ((nowSec - eSec) / (ns.s * 60 - eSec)) * 100));
+          break;
+        }
+      }
+    }
+  }
+
+  document.getElementById("stBadge").textContent = badge;
+  document.getElementById("stTitle").textContent = title;
+  document.getElementById("stTimer").textContent = timer;
+  document.getElementById("stSub").textContent = sub;
+  document.getElementById("stBar").style.width = pct.toFixed(1) + "%";
+
+  const key = dayIdx + ":" + activeIdx + ":" + slots.map(s => s.n + s.d + s.b).join("|");
+  if (forceRebuild || key !== lastTodayKey) {
+    lastTodayKey = key;
+    const box = document.getElementById("todayList");
+    if (!slots.length) {
+      box.innerHTML = '<div style="color:var(--muted);font-size:14px;">Выходной — уроков нет.</div>';
+    } else {
+      box.innerHTML = slots.map((sl, i) => `
+        <div class="ls-row ${i === activeIdx ? 'now' : ''}">
+          <div class="ls-num">${sl.idx}</div>
+          <div style="flex:1;">
+            <div style="font-weight:700;font-size:15px;">${esc(sl.n)}</div>
+            <div class="ls-meta">${fmtM(sl.s)} – ${fmtM(sl.e)}${sl.r ? ' • Каб. ' + esc(sl.r) : ''}</div>
+            <div class="ls-dur">Урок: ${sl.d} мин • Перемена после: ${sl.b} мин</div>
+          </div>
+        </div>
+      `).join("");
+    }
+  }
+}
+
+function fmtLeft(sec) {
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  if (h > 0) return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+// Schedule editor
+function renderSched() {
+  const tabs = document.getElementById("dayTabs");
+  tabs.innerHTML = DAYS.map((d, i) => `<button class="tab ${i === selDay ? 'active' : ''}" data-d="${i}" type="button">${d}</button>`).join("");
+  tabs.querySelectorAll(".tab").forEach(b => b.onclick = () => { selDay = Number(b.dataset.d); renderSched(); });
+
+  document.getElementById("editDayLbl").textContent = "Уроки (" + DAYS[selDay] + ")";
+  const slots = computeSlots(selDay);
+  const el = document.getElementById("editList");
+  if (!slots.length) {
+    el.innerHTML = '<div style="color:var(--muted);font-size:13.5px;">Пока нет уроков на этот день.</div>';
+    return;
+  }
+  el.innerHTML = slots.map((sl, i) => `
+    <div class="ls-row">
+      <div class="ls-num">${sl.idx}</div>
+      <div style="flex:1;">
+        <div style="font-weight:700;font-size:15px;">${esc(sl.n)}</div>
+        <div class="ls-meta">${fmtM(sl.s)} – ${fmtM(sl.e)}${sl.r ? ' • Каб. ' + esc(sl.r) : ''}</div>
+        <div class="ls-dur">Идёт: ${sl.d} мин • Перемена после: ${sl.b} мин</div>
+      </div>
+      <button class="btn btn-danger btn-sm" data-del="${i}" type="button">✕</button>
+    </div>
+  `).join("");
+  el.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    state.sched[selDay].splice(Number(b.dataset.del), 1);
+    save(); renderSched(); tickHome(true); toast("Урок удалён");
+  });
+}
+
+document.getElementById("addLessonBtn").onclick = () => {
+  const n = document.getElementById("inName").value.trim();
+  if (!n) { toast("Введите название предмета"); return; }
+  const r = document.getElementById("inRoom").value.trim();
+  const d = Math.max(15, Math.min(120, Number(document.getElementById("inDur").value) || state.dur));
+  const b = Math.max(0, Math.min(60, Number(document.getElementById("inBrk").value) || 0));
+  if (!state.sched[selDay]) state.sched[selDay] = [];
+  state.sched[selDay].push({ n, r, d, b });
+  document.getElementById("inName").value = "";
+  document.getElementById("inRoom").value = "";
+  save(); renderSched(); tickHome(true); toast("Урок добавлен");
+};
+
+// Bells tab
+function renderBells() {
+  document.getElementById("bStart").value = state.start;
+  document.getElementById("bDur").value = state.dur;
+  document.getElementById("bBrk").value = state.brk;
+  let cur = toMin(state.start);
+  let html = "";
+  for (let i = 1; i <= 8; i++) {
+    const s = cur, e = cur + state.dur;
+    cur = e + state.brk;
+    html += `<div class="ls-row"><div class="ls-num">${i}</div><div style="flex:1;"><div style="font-weight:700;">Урок ${i} • ${fmtM(s)} – ${fmtM(e)}</div><div class="ls-dur">Идёт ${state.dur} мин • Перемена после: ${state.brk} мин</div></div></div>`;
+  }
+  document.getElementById("bellsPreview").innerHTML = html;
+}
+document.getElementById("saveBellsBtn").onclick = () => {
+  state.start = document.getElementById("bStart").value || "08:30";
+  state.dur = Math.max(20, Math.min(90, Number(document.getElementById("bDur").value) || 45));
+  state.brk = Math.max(5, Math.min(40, Number(document.getElementById("bBrk").value) || 10));
+  for (let d = 0; d < 6; d++) {
+    (state.sched[d] || []).forEach((it, idx, arr) => {
+      it.d = state.dur;
+      it.b = (idx === arr.length - 1) ? 0 : state.brk;
+    });
+  }
+  save(); renderBells(); renderSched(); tickHome(true); toast("Звонки обновлены");
+};
+
+// PHOTO OCR WITHOUT ANY API KEY (Tesseract.js in-browser neural OCR + smart school subject matcher)
+const SUBJECTS_DICT = [
+  "Математика","Алгебра","Геометрия","Русский язык","Литература","Физика","Химия","Биология",
+  "История","Обществознание","География","Информатика","Английский язык","Немецкий язык",
+  "Физкультура","ОБЖ","Технология","Музыка","ИЗО","Астрономия","Экономика","Право","Разговоры о важном"
+];
+function matchSubject(line) {
+  const clean = line.replace(/^[0-9]+[.)\s:-]+/, "").replace(/[^а-яА-ЯёЁa-zA-Z0-9\s.-]/g, " ").replace(/\s+/g, " ").trim();
+  if (clean.length < 3) return "";
+  const low = clean.toLowerCase();
+  for (const s of SUBJECTS_DICT) {
+    const sl = s.toLowerCase();
+    if (low.includes(sl.slice(0, Math.min(5, sl.length)))) return s;
+  }
+  return clean.charAt(0).toUpperCase() + clean.slice(1);
+}
+function loadTesseract() {
+  return new Promise((resolve, reject) => {
+    if (window.Tesseract) return resolve(window.Tesseract);
+    const sc = document.createElement("script");
+    sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    sc.onload = () => resolve(window.Tesseract);
+    sc.onerror = () => reject(new Error("Нужен интернет для первой загрузки модели распознавания"));
+    document.head.appendChild(sc);
+  });
+}
+
+// Авто-улучшение фото перед распознаванием: масштаб + автоконтраст + резкость
+function preprocessImageForOCR(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const maxW = 1600;
+      const scale = img.width > maxW ? (maxW / img.width) : (img.width < 900 ? Math.min(2, 1200 / img.width) : 1);
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, w, h);
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+      // Перевод в яркость + сбор гистограммы для авто-контраста
+      const hist = new Uint32Array(256);
+      const gray = new Uint8Array(w * h);
+      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+        const g = (d[i] * 77 + d[i+1] * 150 + d[i+2] * 29) >> 8;
+        gray[p] = g;
+        hist[g]++;
+      }
+      const total = w * h;
+      let lo = 0, hi = 255, acc = 0;
+      for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= total * 0.04) { lo = v; break; } }
+      acc = 0;
+      for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc >= total * 0.04) { hi = v; break; } }
+      const span = Math.max(25, hi - lo);
+      // Растяжение контраста + мягкий порог для чистых букв
+      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+        let v = Math.round(((gray[p] - lo) * 255) / span);
+        v = v < 0 ? 0 : (v > 255 ? 255 : v);
+        // Усиливаем S-кривую, чтобы серый фон стал белым, а текст чёрным
+        v = v > 175 ? Math.min(255, v + 35) : (v < 115 ? Math.max(0, v - 30) : v);
+        d[i] = d[i+1] = d[i+2] = v;
+        d[i+3] = 255;
+      }
+      ctx.putImageData(imgData, 0, 0);
+      resolve(c);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Не удалось открыть фото")); };
+    img.src = url;
+  });
+}
+
+// Расширенный словарь школьных предметов + нечёткое сравнение (Левенштейн)
+const SMART_SUBJECTS = [
+  ["Математика", ["матем", "матеш", "матем."]],
+  ["Алгебра", ["алгеб", "алг."]],
+  ["Геометрия", ["геомет", "геом."]],
+  ["Вероятность и статистика", ["вероятн", "статист", "вис"]],
+  ["Русский язык", ["русск", "рус.яз", "рус яз", "русяз", "рус."]],
+  ["Литература", ["литер", "лит-ра", "литра", "лит."]],
+  ["Английский язык", ["англ", "иностр", "ин.яз", "ин яз", "english"]],
+  ["Немецкий язык", ["немец", "нем."]],
+  ["Французский язык", ["франц"]],
+  ["Физика", ["физик", "физ."]],
+  ["Химия", ["хими", "хим."]],
+  ["Биология", ["биолог", "биол."]],
+  ["История", ["истор", "ист."]],
+  ["Обществознание", ["обществ", "общ."]],
+  ["География", ["геогр", "геог."]],
+  ["Информатика", ["информ", "инф.", "икт"]],
+  ["Физкультура", ["физкул", "физ-ра", "физра", "физк", "фк"]],
+  ["ОБЗР", ["обзр"]],
+  ["ОБЖ", ["обж"]],
+  ["Технология", ["технол", "техн."]],
+  ["Труд", ["труд"]],
+  ["ИЗО", ["изо", "рисов"]],
+  ["Музыка", ["музык", "муз."]],
+  ["Разговоры о важном", ["разговор", "важн", "ров"]],
+  ["Родной язык", ["родн"]],
+  ["Проектная деятельность", ["проект", "индив"]],
+  ["Черчение", ["черчен"]],
+  ["Астрономия", ["астрон"]],
+  ["Экономика", ["эконом"]],
+  ["Право", ["право"]],
+  ["Окружающий мир", ["окруж"]],
+  ["Литературное чтение", ["чтен"]]
+];
+
+const NOISE_WORDS = [
+  "расписание", "уроков", "класс", "учитель", "кабинет", "время",
+  "домашнее", "задание", "подпись", "оценка", "дневник", "неделя",
+  "звонки", "перемена", "начало", "конец", "четверть", "месяц"
+];
+
+const DAY_PATTERNS = [
+  { idx: 0, re: /(?:^|[\s.,:;|\-])(понедельник|понед|пн)(?:$|[\s.,:;|\-])/i },
+  { idx: 1, re: /(?:^|[\s.,:;|\-])(вторник|вторн|вт)(?:$|[\s.,:;|\-])/i },
+  { idx: 2, re: /(?:^|[\s.,:;|\-])(среда|сред|ср)(?:$|[\s.,:;|\-])/i },
+  { idx: 3, re: /(?:^|[\s.,:;|\-])(четверг|четв|чт)(?:$|[\s.,:;|\-])/i },
+  { idx: 4, re: /(?:^|[\s.,:;|\-])(пятница|пятн|пт)(?:$|[\s.,:;|\-])/i },
+  { idx: 5, re: /(?:^|[\s.,:;|\-])(суббота|субб|сб)(?:$|[\s.,:;|\-])/i }
+];
+
+function levDist(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n; if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+
+function fixOcrTypos(str) {
+  // Частые подмены цифр вместо русских букв
+  return str
+    .replace(/0/g, "о").replace(/3/g, "з").replace(/6/g, "б")
+    .replace(/a/gi, "а").replace(/e/gi, "е").replace(/o/gi, "о")
+    .replace(/p/gi, "р").replace(/c/gi, "с").replace(/x/gi, "х")
+    .replace(/y/gi, "у").replace(/k/gi, "к").replace(/m/gi, "м").replace(/t/gi, "т");
+}
+
+function smartMatchLesson(raw) {
+  let s = String(raw || "").trim();
+  if (!s || s.length < 2) return null;
+  // Извлекаем кабинет (например "каб. 204", "к. 12", или 3-значное число в конце строки)
+  let room = "";
+  const roomM = s.match(/(?:каб\.?|к\.?)\s*(\d{1,3}[а-яa-z]?)/i) || s.match(/\s(\d{2,3}[а-я]?)\s*$/i);
+  if (roomM) {
+    room = roomM[1];
+    s = s.replace(roomM[0], " ");
+  }
+  // Убираем время (08:30-09:15) и номера уроков в начале (1., 2), №3)
+  s = s.replace(/\d{1,2}[:.]\d{2}\s*[-–—]\s*\d{1,2}[:.]\d{2}/g, " ");
+  s = s.replace(/^[№#]?\s*\d{1,2}\s*[.):\-—]?\s*/, "");
+  s = s.replace(/[^а-яА-ЯёЁa-zA-Z0-9\s\-.]/g, " ").replace(/\s+/g, " ").trim();
+  if (s.length < 2) return null;
+
+  const low = fixOcrTypos(s).toLowerCase();
+  // Отсекаем служебные слова
+  for (const nw of NOISE_WORDS) {
+    if (low === nw || (low.startsWith(nw) && low.length <= nw.length + 3)) return null;
+  }
+  // Прямое совпадение по префиксу или аббревиатуре
+  for (const [canon, aliases] of SMART_SUBJECTS) {
+    const cl = canon.toLowerCase();
+    if (low.includes(cl.slice(0, Math.min(6, cl.length)))) return { n: canon, r: room };
+    for (const al of aliases) {
+      if (low.includes(al)) return { n: canon, r: room };
+    }
+  }
+  // Нечёткое совпадение по первому слову (исправляет битые буквы OCR)
+  const firstWord = low.split(/\s+/)[0].replace(/[^а-яё]/g, "");
+  if (firstWord.length >= 4) {
+    let best = null, bestScore = 99;
+    for (const [canon] of SMART_SUBJECTS) {
+      const cw = canon.toLowerCase().split(/\s+/)[0];
+      const maxLen = Math.max(firstWord.length, cw.length);
+      const d = levDist(firstWord, cw.slice(0, Math.min(cw.length, firstWord.length + 2)));
+      if (d <= Math.max(1, Math.floor(maxLen * 0.28)) && d < bestScore) {
+        bestScore = d;
+        best = canon;
+      }
+    }
+    if (best) return { n: best, r: room };
+  }
+  // Если осталось осмысленное русское слово >= 4 букв — оставляем как есть
+  const letters = s.replace(/[^а-яА-ЯёЁa-zA-Z]/g, "");
+  if (letters.length < 4) return null;
+  return { n: s.charAt(0).toUpperCase() + s.slice(1), r: room };
+}
+
+function detectDayHeader(text) {
+  for (const dp of DAY_PATTERNS) {
+    if (dp.re.test(text)) return dp.idx;
+  }
+  return -1;
+}
+
+function parseSmartSchedule(ocrData) {
+  const lines = (ocrData && Array.isArray(ocrData.lines) && ocrData.lines.length)
+    ? ocrData.lines.map(l => ({
+        text: (l.text || "").trim(),
+        x0: l.bbox ? l.bbox.x0 : 0,
+        y0: l.bbox ? l.bbox.y0 : 0,
+        x1: l.bbox ? l.bbox.x1 : 100,
+        y1: l.bbox ? l.bbox.y1 : 20
+      })).filter(l => l.text)
+    : (ocrData && ocrData.text ? ocrData.text.split(/?
+/).map((t, i) => ({
+        text: t.trim(), x0: 0, y0: i * 30, x1: 100, y1: i * 30 + 20
+      })).filter(l => l.text) : []);
+
+  // Ищем заголовки дней недели на фото
+  const headers = [];
+  for (const l of lines) {
+    const dIdx = detectDayHeader(l.text);
+    if (dIdx >= 0 && !headers.some(h => h.day === dIdx)) {
+      headers.push({ day: dIdx, x: (l.x0 + l.x1) / 2, y: l.y0, line: l });
+    }
+  }
+
+  // Если найдено 2+ дня недели — раскладываем таблицу по координатам (Пн–Сб)
+  if (headers.length >= 2) {
+    const week = { "0": [], "1": [], "2": [], "3": [], "4": [], "5": [] };
+    for (const l of lines) {
+      if (headers.some(h => h.line === l)) continue;
+      const item = smartMatchLesson(l.text);
+      if (!item) continue;
+      const lx = (l.x0 + l.x1) / 2;
+      const ly = l.y0;
+      // Находим ближайший заголовок дня, который находится ВЫШЕ этой строки (и в той же колонке)
+      let bestDay = -1, bestDist = 1e9;
+      for (const h of headers) {
+        if (ly >= h.y - 12) {
+          const dx = Math.abs(lx - h.x);
+          const dy = Math.max(0, ly - h.y);
+          // Сильно штрафуем чужую колонку по X
+          const dist = dx * 2.8 + dy;
+          if (dist < bestDist) { bestDist = dist; bestDay = h.day; }
+        }
+      }
+      if (bestDay >= 0 && week[String(bestDay)].length < 10) {
+        week[String(bestDay)].push(item);
+      }
+    }
+    const filled = Object.values(week).filter(a => a.length > 0).length;
+    if (filled >= 2) return { mode: "week", days: week };
+  }
+
+  // Иначе — режим одного дня
+  const single = [];
+  for (const l of lines) {
+    if (detectDayHeader(l.text) >= 0) continue;
+    const item = smartMatchLesson(l.text);
+    if (item && single.length < 10) single.push(item);
+  }
+  return { mode: "single", items: single };
+}
+
+let parsedWeekJson = null;
+
+document.getElementById("ocrPickBtn").onclick = () => document.getElementById("ocrInput").click();
+document.getElementById("ocrInput").onchange = async (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const st = document.getElementById("ocrStatus");
+  st.style.display = "block";
+  parsedWeekJson = null;
+
+  try {
+    st.textContent = "Улучшаю чёткость и контраст фото...";
+    const cleanCanvas = await preprocessImageForOCR(file);
+
+    st.textContent = "Загружаю встроенный сканер (без ключей)...";
+    const Tess = await loadTesseract();
+    const res = await Tess.recognize(cleanCanvas, "rus", {
+      logger: m => {
+        if (m.status === "recognizing text") {
+          st.textContent = "Распознаю таблицу и предметы: " + Math.round((m.progress || 0) * 100) + "%";
+        }
+      }
+    });
+
+    const parsed = parseSmartSchedule(res.data);
+    if (parsed.mode === "week") {
+      parsedWeekJson = parsed.days;
+      const summary = [];
+      let totalLessons = 0;
+      for (let d = 0; d < 6; d++) {
+        const arr = parsed.days[String(d)] || [];
+        totalLessons += arr.length;
+        if (arr.length) {
+          summary.push(DAYS[d] + ": " + arr.map(x => x.n + (x.r ? " (" + x.r + ")" : "")).join(", "));
+        }
+      }
+      st.textContent = "Готово! Найдена неделя (" + totalLessons + " ур.) — проверь и нажми «Применить».";
+      document.getElementById("ocrPrevLbl").textContent = "Распознана вся неделя (Пн–Сб):";
+      document.getElementById("ocrResult").value = summary.join("
+");
+    } else {
+      const lines = parsed.items.map(x => x.n + (x.r ? " | " + x.r : ""));
+      st.textContent = lines.length
+        ? ("Готово! Найдено уроков: " + lines.length + ". Можно подправить и нажать «Применить».")
+        : "Текст на фото слишком размыт — попробуй сфоткать ближе и ровнее при хорошем свете.";
+      document.getElementById("ocrPrevLbl").textContent = "Распознано на " + DAYS[selDay] + ":";
+      document.getElementById("ocrResult").value = lines.join("
+");
+    }
+    document.getElementById("ocrPreview").style.display = "block";
+  } catch (err) {
+    st.textContent = "Ошибка сканера: " + err.message;
+  }
+  e.target.value = "";
+};
+
+document.getElementById("ocrApplyBtn").onclick = () => {
+  if (parsedWeekJson) {
+    let appliedDays = 0;
+    for (let d = 0; d < 6; d++) {
+      const arr = parsedWeekJson[String(d)];
+      if (Array.isArray(arr) && arr.length) {
+        state.sched[d] = arr.map((x, idx) => ({
+          n: String(x.n || "").trim(),
+          r: String(x.r || "").trim(),
+          d: state.dur,
+          b: idx === arr.length - 1 ? 0 : state.brk
+        })).filter(x => x.n);
+        appliedDays++;
+      }
+    }
+    parsedWeekJson = null;
+    save(); renderSched(); tickHome(true);
+    document.getElementById("ocrPreview").style.display = "none";
+    document.getElementById("ocrStatus").style.display = "none";
+    toast("Расписание заполнено (" + appliedDays + " дн.)!");
+    return;
+  }
+  const lines = document.getElementById("ocrResult").value.split(/?
+/).map(s => s.trim()).filter(Boolean);
+  if (!lines.length) { toast("Список пуст"); return; }
+  state.sched[selDay] = lines.map((line, idx) => {
+    const parts = line.split("|");
+    return { n: parts[0].trim(), r: (parts[1] || "").trim(), d: state.dur, b: idx === lines.length - 1 ? 0 : state.brk };
+  });
+  save(); renderSched(); tickHome(true);
+  document.getElementById("ocrPreview").style.display = "none";
+  document.getElementById("ocrStatus").style.display = "none";
+  toast("Расписание на " + DAYS[selDay] + " обновлено!");
+};
+document.getElementById("ocrCancelBtn").onclick = () => {
+  parsedWeekJson = null;
+  document.getElementById("ocrPreview").style.display = "none";
+  document.getElementById("ocrStatus").style.display = "none";
+};
+
+// Widgets & themes
+function applyTheme() {
+  document.body.className = state.theme === "sky" ? "" : ("t-" + state.theme);
+  document.querySelectorAll("[data-wbg]").forEach(b => b.classList.toggle("active", b.dataset.wbg === state.wbg));
+}
+document.querySelectorAll("[data-wbg]").forEach(b => b.onclick = () => {
+  state.wbg = b.dataset.wbg; save(); applyTheme(); toast("Фон виджета: " + b.textContent);
+});
+document.querySelectorAll("[data-th]").forEach(b => b.onclick = () => {
+  state.theme = b.dataset.th; save(); applyTheme(); toast("Тема обновлена");
+});
+
+// Games
+function stopGame() { if (activeGameTimer) { clearInterval(activeGameTimer); activeGameTimer = null; } }
+document.querySelectorAll(".gcard").forEach(c => c.onclick = () => openGame(c.dataset.g));
+function openGame(g) {
+  stopGame();
+  document.getElementById("gameMenu").style.display = "none";
+  const st = document.getElementById("gameStage");
+  st.style.display = "block";
+  if (g === "react") {
+    let phase = "wait", t0 = 0, tm = null;
+    st.innerHTML = `<div class="row" style="margin-bottom:10px;"><b style="font-size:16px;">⚡ Реакция</b><button class="btn btn-glass btn-sm" id="gBack" style="flex:0 0 auto;">Назад</button></div><div id="rpad" class="react-pad" style="background:rgba(255,159,10,0.25);">Нажми, чтобы начать</div>`;
+    const pad = document.getElementById("rpad");
+    pad.onclick = () => {
+      if (phase === "wait") {
+        phase = "arm"; pad.style.background = "rgba(255,69,58,0.35)"; pad.textContent = "Жди зелёный...";
+        tm = setTimeout(() => { phase = "go"; t0 = performance.now(); pad.style.background = "rgba(48,209,88,0.45)"; pad.textContent = "ЖМИ!"; }, 1200 + Math.random() * 2200);
+      } else if (phase === "arm") {
+        clearTimeout(tm); phase = "wait"; pad.style.background = "rgba(255,159,10,0.25)"; pad.textContent = "Рано! Нажми снова";
+      } else if (phase === "go") {
+        const ms = Math.round(performance.now() - t0); phase = "wait"; pad.style.background = "rgba(90,200,250,0.3)"; pad.textContent = ms + " мс! Ещё раз";
+      }
+    };
+  } else if (g === "ttt") {
+    let b = Array(9).fill("");
+    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    const chk = () => { for (const [x,y,z] of wins) if (b[x] && b[x]===b[y] && b[y]===b[z]) return b[x]; return b.includes("") ? "" : "Ничья"; };
+    const draw = () => {
+      const w = chk();
+      st.innerHTML = `<div class="row" style="margin-bottom:8px;"><b>⭕ Крестики-нолики</b><button class="btn btn-glass btn-sm" id="gBack" style="flex:0 0 auto;">Назад</button></div><div style="text-align:center;color:var(--muted);">${w ? ("Итог: " + w) : "Твой ход (X)"}</div><div class="ttt">${b.map((v,i)=>`<button data-i="${i}">${v}</button>`).join("")}</div><button class="btn btn-glass" style="width:100%;" id="tRes">Заново</button>`;
+      document.getElementById("gBack").onclick = closeGame;
+      document.getElementById("tRes").onclick = () => { b = Array(9).fill(""); draw(); };
+      st.querySelectorAll("[data-i]").forEach(btn => btn.onclick = () => {
+        const i = Number(btn.dataset.i); if (b[i] || chk()) return; b[i] = "X";
+        if (!chk()) {
+          const emp = b.map((v,k)=>v? -1:k).filter(k=>k>=0);
+          if (emp.length) b[emp[Math.floor(Math.random()*emp.length)]] = "O";
+        }
+        draw();
+      });
+    };
+    draw(); return;
+  } else if (g === "math") {
+    let score = 0, left = 30, a = 0, b = 0, ans = 0;
+    const nextQ = () => {
+      a = 4 + Math.floor(Math.random() * 18); b = 3 + Math.floor(Math.random() * 15); ans = a + b;
+      const opts = [ans, ans + 2, ans - 1, ans + 4].sort(() => Math.random() - 0.5);
+      document.getElementById("mq").textContent = a + " + " + b + " = ?";
+      document.getElementById("mopts").innerHTML = opts.map(o => `<button class="btn btn-glass" data-o="${o}">${o}</button>`).join("");
+      document.querySelectorAll("[data-o]").forEach(btn => btn.onclick = () => {
+        if (Number(btn.dataset.o) === ans) score++;
+        document.getElementById("msc").textContent = "Счёт: " + score;
+        nextQ();
+      });
+    };
+    st.innerHTML = `<div class="row" style="margin-bottom:10px;"><b>🧮 Математика 30с</b><button class="btn btn-glass btn-sm" id="gBack" style="flex:0 0 auto;">Назад</button></div><div class="row" style="margin-bottom:10px;"><span id="msc">Счёт: 0</span><span id="mtm" style="text-align:right;">30с</span></div><div id="mq" style="font-size:32px;font-weight:800;text-align:center;margin:14px 0;"></div><div id="mopts" class="w-grid"></div>`;
+    nextQ();
+    activeGameTimer = setInterval(() => {
+      left--; const el = document.getElementById("mtm");
+      if (el) el.textContent = left + "с";
+      if (left <= 0) { stopGame(); toast("Время вышло! Счёт: " + score); }
+    }, 1000);
+  } else if (g === "mem") {
+    const syms = ["🍎","⚡","🚀","🎧","🌟","🔥","💎","🎯"];
+    const cards = [...syms, ...syms].sort(() => Math.random() - 0.5);
+    let open = [], done = [];
+    const draw = () => {
+      st.innerHTML = `<div class="row" style="margin-bottom:8px;"><b>🃏 Найди пары</b><button class="btn btn-glass btn-sm" id="gBack" style="flex:0 0 auto;">Назад</button></div><div class="mem">${cards.map((c,i)=>`<button class="${(open.includes(i)||done.includes(i))?'open':''}" data-m="${i}">${(open.includes(i)||done.includes(i))?c:'?'}</button>`).join("")}</div>`;
+      document.getElementById("gBack").onclick = closeGame;
+      st.querySelectorAll("[data-m]").forEach(btn => btn.onclick = () => {
+        const i = Number(btn.dataset.m); if (open.includes(i) || done.includes(i) || open.length === 2) return;
+        open.push(i); draw();
+        if (open.length === 2) {
+          if (cards[open[0]] === cards[open[1]]) { done.push(...open); open = []; draw(); if (done.length === cards.length) toast("Победа!"); }
+          else setTimeout(() => { open = []; draw(); }, 550);
+        }
+      });
+    };
+    draw(); return;
+  }
+  const gb = document.getElementById("gBack");
+  if (gb) gb.onclick = closeGame;
+}
+function closeGame() {
+  stopGame();
+  document.getElementById("gameStage").style.display = "none";
+  document.getElementById("gameMenu").style.display = "grid";
+}
+
+// Nav
+document.querySelectorAll(".nbtn").forEach(b => b.onclick = () => {
+  stopGame();
+  document.querySelectorAll(".nbtn").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("p-" + b.dataset.p).classList.add("active");
+  if (b.dataset.p === "sched") renderSched();
+  if (b.dataset.p === "bells") renderBells();
+});
+
+applyTheme();
+renderSched();
+tickHome(true);
+syncAndroidWidget();
+setInterval(() => tickHome(false), 1000);
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}</script>
+</body>
+</html>

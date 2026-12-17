@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DayDrop">
+  <meta name="theme-color" content="#080c16">
+  <title>DayDrop</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root {
+  --bg: #080c16;
+  --glass: linear-gradient(155deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04));
+  --glass-hi: linear-gradient(155deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+  --border: rgba(255, 255, 255, 0.16);
+  --text: #f5f7fb;
+  --muted: rgba(235, 240, 255, 0.66);
+  --accent: #5ac8fa;
+  --accent-2: #5e5ce6;
+  --green: #30d158;
+  --orange: #ff9f0a;
+  --red: #ff453a;
+  --radius: 22px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  background: var(--bg); color: var(--text); font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+body.t-violet { --accent: #bf5af2; --accent-2: #5e5ce6; }
+body.t-emerald { --accent: #30d158; --accent-2: #0a84ff; }
+body.t-sunset { --accent: #ff9f0a; --accent-2: #ff375f; }
+
+/* Pure radial gradients — zero filter:blur repaints, 60-120fps on Samsung A25 & iPhone */
+.bg-mesh {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(90,200,250,0.22) 0%, rgba(90,200,250,0) 48%),
+    radial-gradient(circle at 86% 28%, rgba(94,92,230,0.22) 0%, rgba(94,92,230,0) 50%),
+    radial-gradient(circle at 50% 88%, rgba(48,209,88,0.14) 0%, rgba(48,209,88,0) 48%),
+    #080c16;
+}
+body.t-violet .bg-mesh {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(191,90,242,0.24) 0%, rgba(191,90,242,0) 48%),
+    radial-gradient(circle at 86% 28%, rgba(94,92,230,0.24) 0%, rgba(94,92,230,0) 50%),
+    #080c16;
+}
+body.t-emerald .bg-mesh {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(48,209,88,0.22) 0%, rgba(48,209,88,0) 48%),
+    radial-gradient(circle at 86% 28%, rgba(10,132,255,0.22) 0%, rgba(10,132,255,0) 50%),
+    #080c16;
+}
+body.t-sunset .bg-mesh {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(255,159,10,0.24) 0%, rgba(255,159,10,0) 48%),
+    radial-gradient(circle at 86% 28%, rgba(255,55,95,0.20) 0%, rgba(255,55,95,0) 50%),
+    #080c16;
+}
+
+.app {
+  position: relative; z-index: 1;
+  max-width: 480px; margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px calc(env(safe-area-inset-bottom, 16px) + 92px);
+}
+.hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+.hdr-title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+.hdr-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(255,255,255,0.10); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 600; color: var(--text);
+}
+.card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px; margin-bottom: 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 8px 24px rgba(0,0,0,0.26);
+}
+.card-hi { background: var(--glass-hi); border-color: rgba(255,255,255,0.24); }
+.lbl { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: none; border-radius: 14px; padding: 11px 16px;
+  font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer;
+  color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-glass { background: rgba(255,255,255,0.11); border: 1px solid var(--border); color: var(--text); }
+.btn-danger { background: rgba(255,69,58,0.22); border: 1px solid rgba(255,69,58,0.42); color: #ff8a84; }
+.btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 11px; }
+input, select, textarea {
+  width: 100%; background: rgba(12,18,32,0.75); border: 1px solid var(--border);
+  border-radius: 13px; color: var(--text); padding: 11px 12px; font-size: 15px;
+  font-family: var(--font); outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+.row { display: flex; gap: 8px; align-items: center; }
+.row > * { flex: 1; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto; padding: 8px 13px; border-radius: 12px; font-size: 13px; font-weight: 600;
+  background: rgba(255,255,255,0.07); border: 1px solid transparent; color: var(--muted); cursor: pointer;
+}
+.tab.active { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.26); color: #fff; }
+.bar-wrap { height: 7px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; margin-top: 10px; }
+.bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.35s linear; }
+.tnum { font-variant-numeric: tabular-nums; }
+.nav-dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  padding: 8px 14px calc(env(safe-area-inset-bottom, 10px) + 8px);
+  display: flex; justify-content: center; pointer-events: none;
+}
+.nav {
+  pointer-events: auto; width: 100%; max-width: 450px; padding: 6px; border-radius: 24px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+  background: rgba(16, 22, 36, 0.90); border: 1px solid rgba(255,255,255,0.20);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+}
+.nbtn {
+  border: none; background: transparent; color: var(--muted); font-family: var(--font);
+  font-size: 10.5px; font-weight: 600; padding: 8px 2px; border-radius: 18px;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.nbtn.active { background: rgba(255,255,255,0.16); color: #fff; }
+.nbtn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.toast {
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+  background: rgba(20,28,46,0.95); color: #fff; padding: 9px 16px; border-radius: 99px;
+  font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,0.22);
+  opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 90;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<style>
+    .cd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .cd-cell {
+      padding: 10px 6px; border-radius: 14px; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12); text-align: center;
+    }
+    .cd-num { font-size: 24px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .cd-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .ev-row {
+      padding: 12px 13px; border-radius: 16px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10); margin-bottom: 8px;
+    }
+    .ev-row.pinned { background: rgba(255,159,10,0.14); border-color: rgba(255,159,10,0.50); }
+    .ev-cd { font-size: 13px; color: #ffd48a; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    </style>
+<body>
+<div class="bg-mesh"></div>
+<div class="toast" id="toast"></div>
+<div class="app" style="padding-bottom:36px;">
+  <div class="hdr">
+    <div>
+      <h1 class="hdr-title">DayDrop</h1>
+      <div class="hdr-sub">v0.9 • Месяцы, недели, дни и виджеты</div>
+    </div>
+    <span class="pill" id="pinPill">Закреплено</span>
+  </div>
+
+  <!-- Pinned Hero Countdown (Zero flicker) -->
+  <div class="card card-hi">
+    <div class="lbl" id="heroBadge">Закреплённое событие</div>
+    <div style="font-size:22px;font-weight:800;" id="heroTitle">Лето</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:2px;" id="heroTotal"></div>
+    <div class="cd-grid">
+      <div class="cd-cell"><div class="cd-num" id="cMo">0</div><div class="cd-lbl">месяцев</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cWk">0</div><div class="cd-lbl">недель</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cDy">0</div><div class="cd-lbl">дней</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cHr">00</div><div class="cd-lbl">часов</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cMn">00</div><div class="cd-lbl">минут</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cSc">00</div><div class="cd-lbl">секунд</div></div>
+    </div>
+  </div>
+
+  <!-- Add custom event -->
+  <div class="card">
+    <div class="lbl">+ Добавить свою дату</div>
+    <div class="row" style="margin-bottom:8px;">
+      <input id="evName" placeholder="Например: Мой день рождения">
+      <input id="evDate" type="date" style="flex:0 0 155px;">
+    </div>
+    <button class="btn" style="width:100%;" id="addEvBtn" type="button">Добавить событие</button>
+  </div>
+
+  <!-- All events -->
+  <div class="card">
+    <div class="lbl">Сезоны, праздники и твои даты</div>
+    <div id="evList"></div>
+  </div>
+
+  <!-- Widget info -->
+  <div class="card">
+    <div class="lbl">Виджет на рабочий стол</div>
+    <div style="font-size:13px;color:var(--muted);line-height:1.5;">
+      • <b>Android:</b> зажмите пустое место рабочего стола → «Виджеты» → <b>DayDrop</b> (2×2 или 4×2). Виджет автоматически показывает закреплённую дату!<br>
+      • <b>iPhone:</b> откройте бесплатный <b>Scriptable</b> и добавьте скрипт <code>DayDrop_Scriptable.js</code> с сайта <code>shelfapp.ru/daydrop/</code>.
+    </div>
+  </div>
+</div>
+
+<script>
+const BUILTIN = [
+  { id:"summer", name:"Лето (1 июня)", m:6, d:1, recur:true },
+  { id:"newyear", name:"Новый год (1 января)", m:1, d:1, recur:true },
+  { id:"spring", name:"Весна (1 марта)", m:3, d:1, recur:true },
+  { id:"feb23", name:"23 февраля", m:2, d:23, recur:true },
+  { id:"mar8", name:"8 марта", m:3, d:8, recur:true },
+  { id:"may9", name:"9 мая", m:5, d:9, recur:true },
+  { id:"autumn", name:"Осень (1 сентября)", m:9, d:1, recur:true },
+  { id:"winter", name:"Зима (1 декабря)", m:12, d:1, recur:true }
+];
+let st = JSON.parse(localStorage.getItem("daydrop_v09") || "null") || { pinned: "summer", custom: [] };
+
+function save() {
+  localStorage.setItem("daydrop_v09", JSON.stringify(st));
+  syncAndroidWidget();
+}
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(window._dt); window._dt = setTimeout(() => t.classList.remove("show"), 1800);
+}
+function allEvents() { return BUILTIN.concat(st.custom || []); }
+function nextDateFor(ev) {
+  const now = new Date();
+  if (ev.recur) {
+    let dt = new Date(now.getFullYear(), ev.m - 1, ev.d, 0, 0, 0);
+    if (dt <= now) dt = new Date(now.getFullYear() + 1, ev.m - 1, ev.d, 0, 0, 0);
+    return dt;
+  }
+  return new Date(ev.iso + "T00:00:00");
+}
+function breakdown(targetDate) {
+  const now = new Date();
+  let diff = Math.max(0, targetDate - now);
+  const totalDays = Math.floor(diff / 86400000);
+  // Accurate calendar months + weeks + remaining days + h/m/s
+  let months = (targetDate.getFullYear() - now.getFullYear()) * 12 + (targetDate.getMonth() - now.getMonth());
+  let anchor = new Date(now.getFullYear(), now.getMonth() + months, now.getDate(), now.getHours(), now.getMinutes(), now.getSeconds());
+  if (anchor > targetDate) {
+    months = Math.max(0, months - 1);
+    anchor = new Date(now.getFullYear(), now.getMonth() + months, now.getDate(), now.getHours(), now.getMinutes(), now.getSeconds());
+  }
+  let rem = Math.max(0, targetDate - anchor);
+  const remDaysTotal = Math.floor(rem / 86400000);
+  const weeks = Math.floor(remDaysTotal / 7);
+  const days = remDaysTotal % 7;
+  const hours = Math.floor((rem % 86400000) / 3600000);
+  const mins = Math.floor((rem % 3600000) / 60000);
+  const secs = Math.floor((rem % 60000) / 1000);
+  return { totalDays, months, weeks, days, hours, mins, secs };
+}
+function syncAndroidWidget() {
+  try {
+    const ev = allEvents().find(e => e.id === st.pinned) || allEvents()[0];
+    const dt = nextDateFor(ev);
+    if (window.AndroidBridge && window.AndroidBridge.savePinned) {
+      window.AndroidBridge.savePinned(JSON.stringify({ name: ev.name, targetMs: dt.getTime() }));
+    }
+  } catch (e) {}
+}
+
+function renderList() {
+  const evs = allEvents();
+  const box = document.getElementById("evList");
+  box.innerHTML = evs.map(ev => `
+    <div class="ev-row ${ev.id === st.pinned ? 'pinned' : ''}">
+      <div class="row">
+        <div style="font-weight:700;font-size:15px;">${ev.name}</div>
+        <div style="flex:0 0 auto;display:flex;gap:6px;">
+          <button class="btn btn-glass btn-sm" data-pin="${ev.id}" type="button">${ev.id === st.pinned ? '★ Закреп.' : 'Закрепить'}</button>
+          ${!ev.recur ? `<button class="btn btn-danger btn-sm" data-del="${ev.id}" type="button">✕</button>` : ''}
+        </div>
+      </div>
+      <div class="ev-cd" data-cd="${ev.id}">...</div>
+    </div>
+  `).join("");
+  box.querySelectorAll("[data-pin]").forEach(b => b.onclick = () => {
+    st.pinned = b.dataset.pin; save(); renderList(); tick(); toast("Закреплено сверху и на виджете");
+  });
+  box.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    st.custom = (st.custom || []).filter(x => x.id !== b.dataset.del);
+    if (st.pinned === b.dataset.del) st.pinned = "summer";
+    save(); renderList(); tick(); toast("Удалено");
+  });
+}
+
+// ZERO-FLICKER 1-second tick: updates ONLY textContent!
+function tick() {
+  const evs = allEvents();
+  const hero = evs.find(e => e.id === st.pinned) || evs[0];
+  const hb = breakdown(nextDateFor(hero));
+  document.getElementById("heroTitle").textContent = hero.name;
+  document.getElementById("heroTotal").textContent = "Всего осталось: " + hb.totalDays + " дн.";
+  document.getElementById("cMo").textContent = hb.months;
+  document.getElementById("cWk").textContent = hb.weeks;
+  document.getElementById("cDy").textContent = hb.days;
+  document.getElementById("cHr").textContent = String(hb.hours).padStart(2, "0");
+  document.getElementById("cMn").textContent = String(hb.mins).padStart(2, "0");
+  document.getElementById("cSc").textContent = String(hb.secs).padStart(2, "0");
+
+  for (const ev of evs) {
+    const el = document.querySelector(`[data-cd="${ev.id}"]`);
+    if (!el) continue;
+    const b = breakdown(nextDateFor(ev));
+    el.textContent = `${b.months} мес • ${b.weeks} нед • ${b.days} дн • ${String(b.hours).padStart(2,"0")}:${String(b.mins).padStart(2,"0")}:${String(b.secs).padStart(2,"0")}`;
+  }
+}
+
+document.getElementById("addEvBtn").onclick = () => {
+  const name = document.getElementById("evName").value.trim();
+  const iso = document.getElementById("evDate").value;
+  if (!name || !iso) { toast("Укажите название и дату"); return; }
+  const id = "c_" + Date.now();
+  st.custom.push({ id, name, iso, recur: false });
+  st.pinned = id;
+  document.getElementById("evName").value = "";
+  save(); renderList(); tick(); toast("Событие добавлено");
+};
+
+renderList();
+tick();
+syncAndroidWidget();
+setInterval(tick, 1000);
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}</script>
+</body>
+</html>

@@ -54,7 +54,7 @@ const th = THEMES[THEME] || THEMES.glass;
 
 const st = getStatus();
 const w = new ListWidget();
-w.url = "https://shelfapp.ru/Awy1o/";
+w.url = "https://shelfapp.ru/bellflow/app/";
 w.refreshAfterDate = new Date(Date.now() + 60 * 1000);
 
 if (config.widgetFamily === "accessoryInline") {

@@ -4,18 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>DayDrop — shelfapp.ru</title>
-  <meta name="description" content="Живой таймер до лета, праздников и личных событий с закреплением главной даты. Windows, Android и iPhone.">
-  <meta name="theme-color" content="#0a1020">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="shelfapp.ru">
-  <meta property="og:title" content="DayDrop v0.8 — обратный отсчёт до лета и дат | shelfapp.ru">
-  <meta property="og:description" content="Живой таймер до лета, праздников и личных событий с закреплением главной даты. Windows, Android и iPhone.">
-  <meta property="og:url" content="https://shelfapp.ru/daydrop/">
-  <meta property="og:image" content="https://shelfapp.ru/assets/icons/daydrop.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="DayDrop v0.8 — обратный отсчёт до лета и дат | shelfapp.ru">
-  <meta name="twitter:description" content="Живой таймер до лета, праздников и личных событий с закреплением главной даты. Windows, Android и iPhone.">
-  <meta name="twitter:image" content="https://shelfapp.ru/assets/icons/daydrop.png">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/site.css">
@@ -35,11 +23,11 @@
       <div style="display:flex;align-items:center;gap:14px;">
         <div class="app-ico" style="width:68px;height:68px;border-radius:18px;"><img src="../assets/icons/daydrop.png" alt="DayDrop"></div>
         <div>
-          <h1 style="margin:0 0 4px;font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-0.02em;">DayDrop<span class="ver-pill">v0.8</span></h1>
-          <div style="color:var(--muted);font-size:15px;">Сколько дней до лета, праздников и своих дат</div>
+          <h1 style="margin:0 0 4px;font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-0.02em;">DayDrop<span class="ver-pill">v0.9</span></h1>
+          <div style="color:var(--muted);font-size:15px;">Месяцы, недели, дни, часы, минуты, секунды + виджеты</div>
         </div>
       </div>
-      <button class="btn btn-glass" id="archiveToggleBtn" type="button">Архив версий (1) ▾</button>
+      <button class="btn btn-glass" id="archiveToggleBtn" type="button">Архив версий (2) ▾</button>
     </div>
     
     <div class="box archive-panel" id="archivePanel">
@@ -48,19 +36,52 @@
       <div class="ver-list">
               <div class="ver-row">
                 <div class="ver-row-left">
-                  <span class="ver-tag latest">v0.8 • Актуальная</span>
+                  <span class="ver-tag latest">v0.9 • Актуальная</span>
+                  <span class="ver-plat">Windows • Android • iPhone</span>
+                  <span class="ver-note">Месяцы, недели, дни, часы, минуты, секунды + виджет на рабочий стол Android и Scriptable для iPhone</span>
+                </div>
+                <button class="btn btn-primary ver-dl ver-open-modal" type="button" data-vmodal="vm_0">Посмотреть</button>
+              </div>
+              <div class="ver-row">
+                <div class="ver-row-left">
+                  <span class="ver-tag">v0.8</span>
                   <span class="ver-plat">Windows • Android • iPhone</span>
                   <span class="ver-note">Живой отсчёт до лета, праздников и своих дат</span>
                 </div>
-                <button class="btn btn-primary ver-dl ver-open-modal" type="button" data-vmodal="vm_0">Посмотреть</button>
+                <button class="btn btn-primary ver-dl ver-open-modal" type="button" data-vmodal="vm_1">Посмотреть</button>
               </div></div>
     </div>
     
               <div class="ver-modal-backdrop" id="vm_0">
                 <div class="ver-modal" role="dialog" aria-modal="true">
                   <div class="ver-modal-head">
-                    <h3>DayDrop v0.8 — куда установить</h3>
+                    <h3>DayDrop v0.9 — куда установить</h3>
                     <button class="ver-modal-close" type="button" data-vclose="vm_0">✕</button>
+                  </div>
+                  <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую версию с устройства, а затем установите новую.</div>
+                  
+                  <div class="ver-plat-card">
+                    <h4>Windows 10 / 11</h4>
+                    <p>Распакуйте архив и запустите <code>Run_DayDrop.bat</code> — соберётся <code>DayDrop.exe</code>.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="./files/DayDrop_v0.9_Win11.zip" download>Скачать v0.9 (.zip)</a>
+                  </div>
+                  <div class="ver-plat-card">
+                    <h4>Android (APK)</h4>
+                    <p>Откройте <code>.apk</code> на телефоне и разрешите установку из браузера.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="./files/DayDrop_v0.9.apk" download>Скачать v0.9 (.apk)</a>
+                  </div>
+                  <div class="ver-plat-card">
+                    <h4>iPhone — веб-версия (без App Store)</h4>
+                    <p>Откройте <code>shelfapp.ru/daydrop/app/</code> в <b>Safari</b> → <b>«Поделиться»</b> → <b>«На экран „Домой“»</b>.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="./app/">Открыть веб-версию v0.9 →</a>
+                  </div>
+                </div>
+              </div>
+              <div class="ver-modal-backdrop" id="vm_1">
+                <div class="ver-modal" role="dialog" aria-modal="true">
+                  <div class="ver-modal-head">
+                    <h3>DayDrop v0.8 — куда установить</h3>
+                    <button class="ver-modal-close" type="button" data-vclose="vm_1">✕</button>
                   </div>
                   <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую версию с устройства, а затем установите новую.</div>
                   
@@ -76,8 +97,8 @@
                   </div>
                   <div class="ver-plat-card">
                     <h4>iPhone — веб-версия (без App Store)</h4>
-                    <p>Откройте <code>shelfapp.ru/D7n4x/</code> в <b>Safari</b> → <b>«Поделиться»</b> → <b>«На экран „Домой“»</b>.</p>
-                    <a class="btn btn-primary ver-dl" style="width:100%;" href="../D7n4x/">Открыть веб-версию v0.8 →</a>
+                    <p>Откройте <code>shelfapp.ru/daydrop/app/</code> в <b>Safari</b> → <b>«Поделиться»</b> → <b>«На экран „Домой“»</b>.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="./app/">Открыть веб-версию v0.8 →</a>
                   </div>
                 </div>
               </div>
@@ -86,16 +107,16 @@
       <div>
         <div class="box">
           <h2>О приложении</h2>
-          <p style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 16px;">Живой отсчёт до лета, осени, зимы, весны, 23 февраля, 8 марта, 9 мая, Нового года и ваших личных событий с закреплением главной даты.</p>
-          <ul class="feat-list"><li>Точный живой таймер: дни, часы, минуты и секунды</li><li>Все сезоны и главные праздники уже добавлены и сами переносятся на следующий год</li><li>Закрепление любимой даты сверху и добавление своих событий</li><li>Доступно на Windows 10 / 11, Android (APK / проект GitHub) и iPhone (/D7n4x/)</li></ul>
+          <p style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 16px;">Плавный живой отсчёт без морганий: сколько осталось месяцев, недель, дней, часов, минут и секунд до лета, праздников и своих дат — плюс виджеты на Android и iPhone.</p>
+          <ul class="feat-list"><li>Полный точный отсчёт: месяцы, недели, дни, часы, минуты и секунды без морганий</li><li>Виджеты на рабочий стол Android (DayDrop_Android v0.9) + скрипт DayDrop_Scriptable.js для iPhone</li><li>Все сезоны и главные праздники с автопереносом на следующий год + свои события</li><li>Доступно на Windows 10/11, Android и iPhone (shelfapp.ru/daydrop/app/)</li></ul>
         </div>
       </div>
       <div>
           <div class="box">
             <h2>Windows 10 / 11</h2>
-            <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">Работает на любой Windows 10 и Windows 11 — собирается встроенным .NET за 2 секунды. Актуальная версия: <b>v0.8</b>.</p>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">Работает на любой Windows 10 и Windows 11 — собирается встроенным .NET за 2 секунды. Актуальная версия: <b>v0.9</b>.</p>
             <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую папку/версию, а затем скачайте и запустите новую.</div>
-            <a class="btn btn-primary" href="./files/DayDrop_Win11.zip" download style="width:100%;margin-bottom:14px;">Скачать DayDrop v0.8 (.zip)</a>
+            <a class="btn btn-primary" href="./files/DayDrop_Win11.zip" download style="width:100%;margin-bottom:14px;">Скачать DayDrop v0.9 (.zip)</a>
             <ol class="steps">
               <li>Скачайте архив <code>.zip</code> и распакуйте его в любую папку (например, <code>C:\Apps\DayDrop</code>).</li>
               <li>Дважды кликните по файлу <code>Run_DayDrop.bat</code>. Встроенный компилятор .NET Windows 10 / 11 за 2 секунды создаст файл <code>DayDrop.exe</code> и сразу запустит программу.</li>
@@ -106,7 +127,7 @@
           <div class="box">
             <h2>Android — APK и сборка через GitHub</h2>
             <p style="color:var(--muted);font-size:14px;margin:0 0 12px;">Готовый установочный файл <code>DayDrop_v0.8.apk</code> уже включён — скачивайте и устанавливайте на Android.</p>
-            <a class="btn btn-primary" href="./files/DayDrop.apk" download style="width:100%;margin-bottom:12px;">Скачать DayDrop v0.8.apk</a>
+            <a class="btn btn-primary" href="./files/DayDrop_v0.9.apk" download style="width:100%;margin-bottom:12px;">Скачать DayDrop v0.9.apk</a>
             <ol class="steps">
               <li><b>Установка APK:</b> скачайте <code>DayDrop.apk</code>, откройте файл и разрешите установку из неизвестных источников (из браузера).</li>
               <li><b>Сборка APK через GitHub:</b> загрузите папку <code>android_projects/DayDrop_Android</code> в репозиторий GitHub → откройте вкладку <b>Actions</b> → скачайте готовый APK из <b>Artifacts</b> и положите в <code>daydrop/files/DayDrop.apk</code>.</li>
@@ -115,8 +136,8 @@
           <div class="box">
             <span class="web-badge">Веб-версия • iPhone (без App Store)</span>
             <h2>iPhone — веб-версия в Safari</h2>
-            <p style="color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 12px;">Полноценная веб-версия открывается прямо в браузере (<code>shelfapp.ru/D7n4x/</code>) — работает офлайн на весь экран и ставится на рабочий стол за 2 нажатия.</p>
-            <a class="btn btn-primary" href="../D7n4x/" style="width:100%;margin-bottom:12px;">Открыть веб-версию →</a>
+            <p style="color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 12px;">Полноценная веб-версия открывается прямо в браузере (<code>shelfapp.ru/daydrop/app/</code>) — работает офлайн на весь экран и ставится на рабочий стол за 2 нажатия.</p>
+            <a class="btn btn-primary" href="./app/" style="width:100%;margin-bottom:12px;">Открыть веб-версию →</a>
             <ol class="steps">
               <li>Нажмите <b>«Открыть приложение»</b> именно в браузере <b>Safari</b>.</li>
               <li>Нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх внизу экрана).</li>
@@ -165,7 +186,7 @@
       if(ab && ap){
         ab.onclick = function(){
           var open = ap.classList.toggle('open');
-          ab.textContent = (open ? 'Скрыть архив ' : 'Архив версий (1) ') + (open ? '▴' : '▾');
+          ab.textContent = (open ? 'Скрыть архив ' : 'Архив версий (2) ') + (open ? '▴' : '▾');
         };
       }
       document.querySelectorAll('.ver-open-modal').forEach(function(btn){

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MarkCalc">
+  <meta name="theme-color" content="#080c16">
+  <title>MarkCalc</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root {
+  --bg: #080c16;
+  --glass: linear-gradient(155deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04));
+  --glass-hi: linear-gradient(155deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+  --border: rgba(255, 255, 255, 0.16);
+  --text: #f5f7fb;
+  --muted: rgba(235, 240, 255, 0.66);
+  --accent: #5ac8fa;
+  --accent-2: #5e5ce6;
+  --green: #30d158;
+  --orange: #ff9f0a;
+  --red: #ff453a;
+  --radius: 22px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  background: var(--bg); color: var(--text); font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+body.t-violet { --accent: #bf5af2; --accent-2: #5e5ce6; }
+body.t-emerald { --accent: #30d158; --accent-2: #0a84ff; }
+body.t-sunset { --accent: #ff9f0a; --accent-2: #ff375f; }
+
+/* Pure radial gradients — zero filter:blur repaints, 60-120fps on Samsung A25 & iPhone */
+.bg-mesh {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(90,200,250,0.22) 0%, rgba(90,200,250,0) 48%),
+    radial-gradient(circle at 86% 28%, rgba(94,92,230,0.22) 0%, rgba(94,92,230,0) 50%),
+    radial-gradient(circle at 50% 88%, rgba(48,209,88,0.14) 0%, rgba(48,209,88,0) 48%),
+    #080c16;
+}
+body.t-violet .bg-mesh {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(191,90,242,0.24) 0%, rgba(191,90,242,0) 48%),
+    radial-gradient(circle at 86% 28%, rgba(94,92,230,0.24) 0%, rgba(94,92,230,0) 50%),
+    #080c16;
+}
+body.t-emerald .bg-mesh {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(48,209,88,0.22) 0%, rgba(48,209,88,0) 48%),
+    radial-gradient(circle at 86% 28%, rgba(10,132,255,0.22) 0%, rgba(10,132,255,0) 50%),
+    #080c16;
+}
+body.t-sunset .bg-mesh {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(255,159,10,0.24) 0%, rgba(255,159,10,0) 48%),
+    radial-gradient(circle at 86% 28%, rgba(255,55,95,0.20) 0%, rgba(255,55,95,0) 50%),
+    #080c16;
+}
+
+.app {
+  position: relative; z-index: 1;
+  max-width: 480px; margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px calc(env(safe-area-inset-bottom, 16px) + 92px);
+}
+.hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+.hdr-title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+.hdr-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(255,255,255,0.10); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 600; color: var(--text);
+}
+.card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px; margin-bottom: 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 8px 24px rgba(0,0,0,0.26);
+}
+.card-hi { background: var(--glass-hi); border-color: rgba(255,255,255,0.24); }
+.lbl { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: none; border-radius: 14px; padding: 11px 16px;
+  font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer;
+  color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-glass { background: rgba(255,255,255,0.11); border: 1px solid var(--border); color: var(--text); }
+.btn-danger { background: rgba(255,69,58,0.22); border: 1px solid rgba(255,69,58,0.42); color: #ff8a84; }
+.btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 11px; }
+input, select, textarea {
+  width: 100%; background: rgba(12,18,32,0.75); border: 1px solid var(--border);
+  border-radius: 13px; color: var(--text); padding: 11px 12px; font-size: 15px;
+  font-family: var(--font); outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+.row { display: flex; gap: 8px; align-items: center; }
+.row > * { flex: 1; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto; padding: 8px 13px; border-radius: 12px; font-size: 13px; font-weight: 600;
+  background: rgba(255,255,255,0.07); border: 1px solid transparent; color: var(--muted); cursor: pointer;
+}
+.tab.active { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.26); color: #fff; }
+.bar-wrap { height: 7px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; margin-top: 10px; }
+.bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.35s linear; }
+.tnum { font-variant-numeric: tabular-nums; }
+.nav-dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  padding: 8px 14px calc(env(safe-area-inset-bottom, 10px) + 8px);
+  display: flex; justify-content: center; pointer-events: none;
+}
+.nav {
+  pointer-events: auto; width: 100%; max-width: 450px; padding: 6px; border-radius: 24px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+  background: rgba(16, 22, 36, 0.90); border: 1px solid rgba(255,255,255,0.20);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+}
+.nbtn {
+  border: none; background: transparent; color: var(--muted); font-family: var(--font);
+  font-size: 10.5px; font-weight: 600; padding: 8px 2px; border-radius: 18px;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.nbtn.active { background: rgba(255,255,255,0.16); color: #fff; }
+.nbtn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.toast {
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+  background: rgba(20,28,46,0.95); color: #fff; padding: 9px 16px; border-radius: 99px;
+  font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,0.22);
+  opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 90;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<style>
+    .avg-big { font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .grade-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+    .gbtn {
+      height: 52px; border-radius: 15px; border: 1px solid var(--border);
+      font-size: 20px; font-weight: 800; color: #fff; cursor: pointer; font-family: var(--font);
+    }
+    .gbtn:active { transform: scale(0.95); }
+    .g5 { background: rgba(48,209,88,0.28); border-color: rgba(48,209,88,0.55); }
+    .g4 { background: rgba(90,200,250,0.28); border-color: rgba(90,200,250,0.55); }
+    .g3 { background: rgba(255,159,10,0.28); border-color: rgba(255,159,10,0.55); }
+    .g2 { background: rgba(255,69,58,0.28); border-color: rgba(255,69,58,0.55); }
+    .g1 { background: rgba(160,165,185,0.24); border-color: rgba(160,165,185,0.45); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; min-height: 32px; }
+    .chip {
+      padding: 6px 11px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.10); color: #fff;
+    }
+    .chip.fut { border-style: dashed; border-color: var(--accent); background: rgba(90,200,250,0.16); }
+    .opt-row {
+      padding: 11px 13px; border-radius: 15px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10); margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px;
+    }
+    .tchips { display: flex; gap: 6px; margin-top: 8px; }
+    .tchip {
+      flex: 1; padding: 8px; border-radius: 11px; background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tchip.active { background: rgba(90,200,250,0.25); border-color: var(--accent); }
+    </style>
+<body>
+<div class="bg-mesh"></div>
+<div class="toast" id="toast"></div>
+<div class="app" style="padding-bottom:36px;">
+  <div class="hdr">
+    <div>
+      <h1 class="hdr-title">MarkCalc</h1>
+      <div class="hdr-sub">v0.9 • Калькулятор и прогноз оценок</div>
+    </div>
+    <span class="pill" id="cntPill">0 оценок</span>
+  </div>
+
+  <!-- 1. Current Grades -->
+  <div class="card card-hi">
+    <div class="row" style="align-items:flex-end;">
+      <div>
+        <div class="lbl">Текущий средний балл</div>
+        <div class="avg-big" id="curAvg">0.00</div>
+      </div>
+      <div style="text-align:right;flex:0 0 auto;">
+        <button class="btn btn-glass btn-sm" id="wToggle" type="button">Вес: ×1</button>
+        <button class="btn btn-danger btn-sm" id="clearCur" type="button" style="margin-left:4px;">Очистить</button>
+      </div>
+    </div>
+    <div class="grade-pad" id="curPad">
+      <button class="gbtn g5" data-v="5" type="button">5</button>
+      <button class="gbtn g4" data-v="4" type="button">4</button>
+      <button class="gbtn g3" data-v="3" type="button">3</button>
+      <button class="gbtn g2" data-v="2" type="button">2</button>
+      <button class="gbtn g1" data-v="1" type="button">1</button>
+    </div>
+    <div class="chips" id="curChips"></div>
+  </div>
+
+  <!-- 2. Target Goal -->
+  <div class="card">
+    <div class="lbl">Какой средний балл хочешь?</div>
+    <input id="targetIn" type="number" step="0.05" min="2.0" max="5.0" value="4.50">
+    <div class="tchips">
+      <button class="tchip" data-t="3.50" type="button">3.50</button>
+      <button class="tchip" data-t="4.00" type="button">4.00</button>
+      <button class="tchip active" data-t="4.50" type="button">4.50</button>
+      <button class="tchip" data-t="4.80" type="button">4.80</button>
+    </div>
+  </div>
+
+  <!-- 3. Auto Combinations -->
+  <div class="card">
+    <div class="lbl">Какие оценки нужны до цели</div>
+    <div id="planBox"></div>
+  </div>
+
+  <!-- 4. Future Grades Simulator -->
+  <div class="card" style="border-color:rgba(90,200,250,0.40);">
+    <div class="row" style="margin-bottom:6px;">
+      <div>
+        <div class="lbl" style="color:#8ad8ff;margin-bottom:2px;">Симулятор будущих оценок</div>
+        <div style="font-size:13px;color:var(--muted);">Вводи оценки, которые планируешь получить:</div>
+      </div>
+      <button class="btn btn-glass btn-sm" id="clearFut" type="button" style="flex:0 0 auto;">Сброс</button>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:12px;margin:8px 0;">
+      <div class="avg-big" style="font-size:38px;color:#8ad8ff;" id="futAvg">0.00</div>
+      <div id="futDelta" style="font-size:15px;font-weight:700;"></div>
+    </div>
+    <div class="grade-pad" id="futPad">
+      <button class="gbtn g5" data-f="5" type="button">+5</button>
+      <button class="gbtn g4" data-f="4" type="button">+4</button>
+      <button class="gbtn g3" data-f="3" type="button">+3</button>
+      <button class="gbtn g2" data-f="2" type="button">+2</button>
+      <button class="gbtn g1" data-f="1" type="button">+1</button>
+    </div>
+    <div class="chips" id="futChips"></div>
+  </div>
+</div>
+
+<script>
+let st = JSON.parse(localStorage.getItem("markcalc_v09") || "null") || { cur: [4, 4, 3, 5], fut: [], target: 4.5, weight: 1 };
+
+function save() { localStorage.setItem("markcalc_v09", JSON.stringify(st)); }
+function avgOf(arr) {
+  if (!arr.length) return 0;
+  let s = 0, w = 0;
+  for (const x of arr) {
+    const v = typeof x === "object" ? x.v : x;
+    const wt = typeof x === "object" ? x.w : 1;
+    s += v * wt; w += wt;
+  }
+  return w ? s / w : 0;
+}
+function sumWeight(arr) {
+  let s = 0, w = 0;
+  for (const x of arr) {
+    const v = typeof x === "object" ? x.v : x;
+    const wt = typeof x === "object" ? x.w : 1;
+    s += v * wt; w += wt;
+  }
+  return [s, w];
+}
+
+function render() {
+  const curA = avgOf(st.cur);
+  const all = st.cur.concat(st.fut);
+  const futA = avgOf(all);
+  const tgt = Math.min(5, Math.max(2, Number(st.target) || 4.5));
+
+  document.getElementById("curAvg").textContent = curA.toFixed(2);
+  document.getElementById("cntPill").textContent = st.cur.length + " оц.";
+  document.getElementById("wToggle").textContent = "Вес: ×" + st.weight;
+
+  const curEl = document.getElementById("curChips");
+  curEl.innerHTML = st.cur.length
+    ? st.cur.map((x, i) => {
+        const v = typeof x === "object" ? x.v : x;
+        const w = typeof x === "object" ? x.w : 1;
+        return `<span class="chip" data-rc="${i}">${v}${w > 1 ? '×' + w : ''}</span>`;
+      }).join("")
+    : '<span style="color:var(--muted);font-size:13px;">Нажми на оценки выше (нажми на плашку, чтобы удалить)</span>';
+  curEl.querySelectorAll("[data-rc]").forEach(c => c.onclick = () => { st.cur.splice(Number(c.dataset.rc), 1); save(); render(); });
+
+  // Target combinations
+  const [s, w] = sumWeight(st.cur);
+  const pb = document.getElementById("planBox");
+  if (!st.cur.length) {
+    pb.innerHTML = '<div style="color:var(--muted);font-size:14px;">Сначала введи свои текущие оценки выше.</div>';
+  } else if (curA >= tgt) {
+    pb.innerHTML = `<div class="opt-row" style="border-color:rgba(48,209,88,0.5);"><b>Цель ${tgt.toFixed(2)} уже достигнута!</b><span style="color:#30d158;font-weight:700;">${curA.toFixed(2)}</span></div>`;
+  } else {
+    const need = (val, wt) => {
+      if (val <= tgt) return null;
+      const n = Math.ceil((tgt * w - s) / (wt * (val - tgt)));
+      return n > 0 && n <= 80 ? n : null;
+    };
+    const n5 = need(5, 1), n5x2 = need(5, 2), n4 = need(4, 1);
+    let mix = null;
+    if (tgt < 4.5) {
+      for (let k = 1; k <= 40; k++) {
+        const avgMix = (s + k * 5 + k * 4) / (w + 2 * k);
+        if (avgMix >= tgt) { mix = k; break; }
+      }
+    }
+    let rows = "";
+    if (n5) rows += `<div class="opt-row"><span>Только пятёрки («5»)</span><b style="color:#30d158;">${n5} шт.</b></div>`;
+    if (n5x2) rows += `<div class="opt-row"><span>Контрольные «5» (×2)</span><b style="color:#5ac8fa;">${n5x2} шт.</b></div>`;
+    if (mix) rows += `<div class="opt-row"><span>Смешанные «5» + «4»</span><b style="color:#bf5af2;">${mix}×«5» и ${mix}×«4»</b></div>`;
+    if (n4) rows += `<div class="opt-row"><span>Только четвёрки («4»)</span><b style="color:#ff9f0a;">${n4} шт.</b></div>`;
+    if (!rows) rows = '<div style="color:var(--muted);font-size:14px;">Цель слишком высокая — попробуй снизить цель на 0.1–0.2.</div>';
+    pb.innerHTML = rows;
+  }
+
+  // Future simulator
+  document.getElementById("futAvg").textContent = futA.toFixed(2);
+  const diff = futA - curA;
+  const fd = document.getElementById("futDelta");
+  if (!st.fut.length) {
+    fd.textContent = "без изменений"; fd.style.color = "var(--muted)";
+  } else {
+    fd.textContent = (diff >= 0 ? "+" : "") + diff.toFixed(2) + (futA >= tgt ? " ✓ Цель достигнута!" : (" (до цели " + (tgt - futA).toFixed(2) + ")"));
+    fd.style.color = futA >= tgt ? "#30d158" : (diff >= 0 ? "#8ad8ff" : "#ff8a84");
+  }
+  const futEl = document.getElementById("futChips");
+  futEl.innerHTML = st.fut.length
+    ? st.fut.map((x, i) => {
+        const v = typeof x === "object" ? x.v : x;
+        const wt = typeof x === "object" ? x.w : 1;
+        return `<span class="chip fut" data-rf="${i}">+${v}${wt > 1 ? '×' + wt : ''}</span>`;
+      }).join("")
+    : '<span style="color:var(--muted);font-size:13px;">Добавь будущие оценки — увидишь, как вырастет балл</span>';
+  futEl.querySelectorAll("[data-rf]").forEach(c => c.onclick = () => { st.fut.splice(Number(c.dataset.rf), 1); save(); render(); });
+
+  document.querySelectorAll(".tchip").forEach(b => b.classList.toggle("active", Math.abs(Number(b.dataset.t) - tgt) < 0.01));
+}
+
+document.querySelectorAll("#curPad [data-v]").forEach(b => b.onclick = () => {
+  st.cur.push({ v: Number(b.dataset.v), w: st.weight }); save(); render();
+});
+document.querySelectorAll("#futPad [data-f]").forEach(b => b.onclick = () => {
+  st.fut.push({ v: Number(b.dataset.f), w: st.weight }); save(); render();
+});
+document.getElementById("wToggle").onclick = () => { st.weight = st.weight === 1 ? 2 : 1; save(); render(); };
+document.getElementById("clearCur").onclick = () => { st.cur = []; save(); render(); };
+document.getElementById("clearFut").onclick = () => { st.fut = []; save(); render(); };
+document.getElementById("targetIn").oninput = (e) => { st.target = Number(e.target.value) || 4.5; save(); render(); };
+document.querySelectorAll(".tchip").forEach(b => b.onclick = () => {
+  st.target = Number(b.dataset.t); document.getElementById("targetIn").value = st.target.toFixed(2); save(); render();
+});
+
+document.getElementById("targetIn").value = Number(st.target || 4.5).toFixed(2);
+render();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}</script>
+</body>
+</html>

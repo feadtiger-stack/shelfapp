@@ -32,6 +32,7 @@ namespace VibeFall
         [DataMember] public bool BatterySaverFps { get; set; }
         [DataMember] public bool PauseFullscreen { get; set; }
         [DataMember] public bool MouseInteract { get; set; }
+        [DataMember] public bool AccumulatePiles { get; set; }
         [DataMember] public string CustomImagePath { get; set; }
 
         public AppSettings()
@@ -40,8 +41,8 @@ namespace VibeFall
             ParticleType = "snow";
             PlacementMode = "wallpaper";
             AllMonitors = true;
-            MinSize = 14;
-            MaxSize = 30;
+            MinSize = 18;
+            MaxSize = 38;
             Count = 70;
             Speed = 1.0;
             Wind = 0.22;
@@ -50,6 +51,7 @@ namespace VibeFall
             BatterySaverFps = true;
             PauseFullscreen = true;
             MouseInteract = true;
+            AccumulatePiles = true;
             CustomImagePath = "";
         }
 
@@ -519,6 +521,91 @@ namespace VibeFall
         public double Width;
         public double Height;
         public double ElapsedTime;
+        public float[] GroundPiles = new float[96];
+        public float[] IconPiles = new float[24];
+        public Rectangle[] IconZones = new Rectangle[24];
+
+        public void InitIconZones()
+        {
+            int idx = 0;
+            for (int col = 0; col < 3; col++)
+            {
+                for (int row = 0; row < 8; row++)
+                {
+                    if (idx < IconZones.Length)
+                    {
+                        IconZones[idx] = new Rectangle(18 + col * 98, 22 + row * 106, 76, 86);
+                        idx++;
+                    }
+                }
+            }
+        }
+
+        public void ClearPiles()
+        {
+            Array.Clear(GroundPiles, 0, GroundPiles.Length);
+            Array.Clear(IconPiles, 0, IconPiles.Length);
+        }
+
+        public void UpdatePiles(double mouseX, double mouseY, bool mouseValid, double dt)
+        {
+            string ptype = Settings.ParticleType;
+            bool canPile = Settings.AccumulatePiles && (ptype == "snow" || ptype == "leaves" || ptype == "sakura");
+            if (!canPile)
+            {
+                for (int i = 0; i < GroundPiles.Length; i++) GroundPiles[i] *= 0.90f;
+                for (int i = 0; i < IconPiles.Length; i++) IconPiles[i] *= 0.90f;
+                return;
+            }
+            if (IconZones[0].Width == 0) InitIconZones();
+
+            double groundY = Math.Max(120, Height - 52);
+            double binW = Math.Max(1.0, Width / GroundPiles.Length);
+            for (int i = 0; i < Particles.Count; i++)
+            {
+                Particle pt = Particles[i];
+                if (pt.Y >= groundY - 8 && pt.Y <= groundY + 14)
+                {
+                    int b = (int)(pt.X / binW);
+                    if (b >= 0 && b < GroundPiles.Length)
+                    {
+                        GroundPiles[b] = Math.Min(34f, GroundPiles[b] + 0.14f);
+                        if (b > 0) GroundPiles[b - 1] = Math.Min(34f, GroundPiles[b - 1] + 0.05f);
+                        if (b + 1 < GroundPiles.Length) GroundPiles[b + 1] = Math.Min(34f, GroundPiles[b + 1] + 0.05f);
+                    }
+                }
+                for (int z = 0; z < IconZones.Length; z++)
+                {
+                    Rectangle r = IconZones[z];
+                    if (pt.X >= r.Left && pt.X <= r.Right && pt.Y >= r.Top - 6 && pt.Y <= r.Top + 12)
+                    {
+                        IconPiles[z] = Math.Min(22f, IconPiles[z] + 0.12f);
+                    }
+                }
+            }
+
+            if (mouseValid && Settings.MouseInteract)
+            {
+                if (mouseY >= groundY - 75)
+                {
+                    int centerB = (int)(mouseX / binW);
+                    for (int b = Math.Max(0, centerB - 4); b <= Math.Min(GroundPiles.Length - 1, centerB + 4); b++)
+                    {
+                        if (GroundPiles[b] > 0.5f)
+                            GroundPiles[b] = Math.Max(0f, GroundPiles[b] - (float)(dt * 65.0));
+                    }
+                }
+                for (int z = 0; z < IconZones.Length; z++)
+                {
+                    Rectangle r = IconZones[z];
+                    if (mouseX >= r.Left - 36 && mouseX <= r.Right + 36 && mouseY >= r.Top - 36 && mouseY <= r.Bottom + 24)
+                    {
+                        if (IconPiles[z] > 0.4f)
+                            IconPiles[z] = Math.Max(0f, IconPiles[z] - (float)(dt * 55.0));
+                    }
+                }
+            }
+        }
         public AppSettings Settings;
         private string _appliedType;
 
@@ -653,6 +740,7 @@ namespace VibeFall
         {
             if (dt > 0.05) dt = 0.05;
             ElapsedTime += dt;
+            UpdatePiles(mx, my, hasMouse, dt);
 
             double speed = Settings.Speed;
             double windPx = Settings.Wind * 95.0;
@@ -746,14 +834,28 @@ namespace VibeFall
                 float r = S * 0.42f;
                 if (variant == 3)
                 {
-                    using (GraphicsPath gp = new GraphicsPath())
+                    using (Pen pen = new Pen(Color.FromArgb(250, 235, 248, 255), S * 0.042f))
                     {
-                        gp.AddEllipse(c - r, c - r, r * 2, r * 2);
-                        using (PathGradientBrush br = new PathGradientBrush(gp))
+                        pen.StartCap = LineCap.Round;
+                        pen.EndCap = LineCap.Round;
+                        g.TranslateTransform(c, c);
+                        PointF[] hex = new PointF[6];
+                        for (int i = 0; i < 6; i++)
                         {
-                            br.CenterColor = Color.FromArgb(245, 255, 255, 255);
-                            br.SurroundColors = new Color[] { Color.FromArgb(0, 200, 230, 255) };
-                            g.FillPath(br, gp);
+                            double a = i * Math.PI / 3.0;
+                            hex[i] = new PointF((float)(Math.Cos(a) * r * 0.34f), (float)(Math.Sin(a) * r * 0.34f));
+                        }
+                        g.DrawPolygon(pen, hex);
+                        for (int i = 0; i < 6; i++)
+                        {
+                            g.RotateTransform(60f);
+                            g.DrawLine(pen, 0, -r * 0.34f, 0, -r);
+                            float y1 = -r * 0.60f, b1 = r * 0.28f;
+                            g.DrawLine(pen, 0, y1, -b1 * 0.72f, y1 - b1 * 0.65f);
+                            g.DrawLine(pen, 0, y1, b1 * 0.72f, y1 - b1 * 0.65f);
+                            float y2 = -r * 0.82f, b2 = r * 0.18f;
+                            g.DrawLine(pen, 0, y2, -b2 * 0.70f, y2 - b2 * 0.65f);
+                            g.DrawLine(pen, 0, y2, b2 * 0.70f, y2 - b2 * 0.65f);
                         }
                     }
                     return bmp;
@@ -1270,6 +1372,41 @@ namespace VibeFall
                         int half = sz / 2;
                         g.DrawImage(sprite, new Rectangle(-half, -half, sz, sz), 0, 0, sprite.Width, sprite.Height, GraphicsUnit.Pixel, _sharedAttrs);
                         g.Restore(st);
+                    }
+                }
+                if (_settings.AccumulatePiles && (ptype == "snow" || ptype == "leaves" || ptype == "sakura"))
+                {
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+                    Color topCol = ptype == "snow" ? Color.FromArgb(230, 244, 250, 255)
+                                 : (ptype == "sakura" ? Color.FromArgb(225, 255, 185, 212) : Color.FromArgb(225, 232, 124, 42));
+                    Color botCol = ptype == "snow" ? Color.FromArgb(195, 196, 224, 248)
+                                 : (ptype == "sakura" ? Color.FromArgb(195, 235, 130, 170) : Color.FromArgb(195, 178, 66, 28));
+
+                    using (SolidBrush brTop = new SolidBrush(topCol))
+                    using (SolidBrush brBot = new SolidBrush(botCol))
+                    {
+                        for (int z = 0; z < _engine.IconZones.Length; z++)
+                        {
+                            float h = _engine.IconPiles[z];
+                            if (h > 1.2f)
+                            {
+                                Rectangle r = _engine.IconZones[z];
+                                g.FillEllipse(brBot, r.Left + 4, r.Top - h * 0.65f, r.Width - 8, h * 1.15f);
+                                g.FillEllipse(brTop, r.Left + 8, r.Top - h * 0.85f, r.Width - 16, h * 0.95f);
+                            }
+                        }
+                        float groundY = Math.Max(120, _frameBuffer.Height - 48);
+                        float binW = (float)_frameBuffer.Width / _engine.GroundPiles.Length;
+                        for (int b = 0; b < _engine.GroundPiles.Length; b++)
+                        {
+                            float h = _engine.GroundPiles[b];
+                            if (h > 1.2f)
+                            {
+                                float bx = b * binW;
+                                g.FillEllipse(brBot, bx - binW * 0.5f, groundY - h, binW * 2.0f, h * 1.45f);
+                                g.FillEllipse(brTop, bx - binW * 0.3f, groundY - h * 1.05f, binW * 1.6f, h * 1.1f);
+                            }
+                        }
                     }
                 }
             }

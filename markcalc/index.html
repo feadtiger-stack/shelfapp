@@ -4,18 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>MarkCalc — shelfapp.ru</title>
-  <meta name="description" content="Узнай, сколько пятёрок нужно до нужного среднего балла за 1 секунду. Windows, Android и iPhone.">
-  <meta name="theme-color" content="#0a1020">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="shelfapp.ru">
-  <meta property="og:title" content="MarkCalc v0.8 — калькулятор оценок | shelfapp.ru">
-  <meta property="og:description" content="Узнай, сколько пятёрок нужно до нужного среднего балла за 1 секунду. Windows, Android и iPhone.">
-  <meta property="og:url" content="https://shelfapp.ru/markcalc/">
-  <meta property="og:image" content="https://shelfapp.ru/assets/icons/markcalc.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="MarkCalc v0.8 — калькулятор оценок | shelfapp.ru">
-  <meta name="twitter:description" content="Узнай, сколько пятёрок нужно до нужного среднего балла за 1 секунду. Windows, Android и iPhone.">
-  <meta name="twitter:image" content="https://shelfapp.ru/assets/icons/markcalc.png">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/site.css">
@@ -35,11 +23,11 @@
       <div style="display:flex;align-items:center;gap:14px;">
         <div class="app-ico" style="width:68px;height:68px;border-radius:18px;"><img src="../assets/icons/markcalc.png" alt="MarkCalc"></div>
         <div>
-          <h1 style="margin:0 0 4px;font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-0.02em;">MarkCalc<span class="ver-pill">v0.8</span></h1>
-          <div style="color:var(--muted);font-size:15px;">Калькулятор оценок и готовых комбинаций</div>
+          <h1 style="margin:0 0 4px;font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-0.02em;">MarkCalc<span class="ver-pill">v0.9</span></h1>
+          <div style="color:var(--muted);font-size:15px;">Калькулятор оценок и симулятор будущих оценок</div>
         </div>
       </div>
-      <button class="btn btn-glass" id="archiveToggleBtn" type="button">Архив версий (1) ▾</button>
+      <button class="btn btn-glass" id="archiveToggleBtn" type="button">Архив версий (2) ▾</button>
     </div>
     
     <div class="box archive-panel" id="archivePanel">
@@ -48,19 +36,52 @@
       <div class="ver-list">
               <div class="ver-row">
                 <div class="ver-row-left">
-                  <span class="ver-tag latest">v0.8 • Актуальная</span>
+                  <span class="ver-tag latest">v0.9 • Актуальная</span>
                   <span class="ver-plat">Windows • Android • iPhone</span>
-                  <span class="ver-note">Быстрый расчёт комбинаций оценок (5, ×2, 5+4, 4) + поштучный ввод</span>
+                  <span class="ver-note">Переработанный понятный интерфейс: ввод своих оценок + цель + симулятор будущих оценок</span>
                 </div>
                 <button class="btn btn-primary ver-dl ver-open-modal" type="button" data-vmodal="vm_0">Посмотреть</button>
+              </div>
+              <div class="ver-row">
+                <div class="ver-row-left">
+                  <span class="ver-tag">v0.8</span>
+                  <span class="ver-plat">Windows • Android • iPhone</span>
+                  <span class="ver-note">Быстрый расчёт комбинаций оценок + поштучный ввод</span>
+                </div>
+                <button class="btn btn-primary ver-dl ver-open-modal" type="button" data-vmodal="vm_1">Посмотреть</button>
               </div></div>
     </div>
     
               <div class="ver-modal-backdrop" id="vm_0">
                 <div class="ver-modal" role="dialog" aria-modal="true">
                   <div class="ver-modal-head">
-                    <h3>MarkCalc v0.8 — куда установить</h3>
+                    <h3>MarkCalc v0.9 — куда установить</h3>
                     <button class="ver-modal-close" type="button" data-vclose="vm_0">✕</button>
+                  </div>
+                  <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую версию с устройства, а затем установите новую.</div>
+                  
+                  <div class="ver-plat-card">
+                    <h4>Windows 10 / 11</h4>
+                    <p>Распакуйте архив и запустите <code>Run_MarkCalc.bat</code> — соберётся <code>MarkCalc.exe</code>.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="./files/MarkCalc_v0.9_Win11.zip" download>Скачать v0.9 (.zip)</a>
+                  </div>
+                  <div class="ver-plat-card">
+                    <h4>Android (APK)</h4>
+                    <p>Откройте <code>.apk</code> на телефоне и разрешите установку из браузера.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="./files/MarkCalc_v0.9.apk" download>Скачать v0.9 (.apk)</a>
+                  </div>
+                  <div class="ver-plat-card">
+                    <h4>iPhone — веб-версия (без App Store)</h4>
+                    <p>Откройте <code>shelfapp.ru/markcalc/app/</code> в <b>Safari</b> → <b>«Поделиться»</b> → <b>«На экран „Домой“»</b>.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="./app/">Открыть веб-версию v0.9 →</a>
+                  </div>
+                </div>
+              </div>
+              <div class="ver-modal-backdrop" id="vm_1">
+                <div class="ver-modal" role="dialog" aria-modal="true">
+                  <div class="ver-modal-head">
+                    <h3>MarkCalc v0.8 — куда установить</h3>
+                    <button class="ver-modal-close" type="button" data-vclose="vm_1">✕</button>
                   </div>
                   <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую версию с устройства, а затем установите новую.</div>
                   
@@ -76,8 +97,8 @@
                   </div>
                   <div class="ver-plat-card">
                     <h4>iPhone — веб-версия (без App Store)</h4>
-                    <p>Откройте <code>shelfapp.ru/M8k2p/</code> в <b>Safari</b> → <b>«Поделиться»</b> → <b>«На экран „Домой“»</b>.</p>
-                    <a class="btn btn-primary ver-dl" style="width:100%;" href="../M8k2p/">Открыть веб-версию v0.8 →</a>
+                    <p>Откройте <code>shelfapp.ru/markcalc/app/</code> в <b>Safari</b> → <b>«Поделиться»</b> → <b>«На экран „Домой“»</b>.</p>
+                    <a class="btn btn-primary ver-dl" style="width:100%;" href="./app/">Открыть веб-версию v0.8 →</a>
                   </div>
                 </div>
               </div>
@@ -86,16 +107,16 @@
       <div>
         <div class="box">
           <h2>О приложении</h2>
-          <p style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 16px;">Просто введи свой средний балл и цель — приложение сразу покажет все комбинации оценок (пятёрки, контрольные ×2, смешанные 5+4).</p>
-          <ul class="feat-list"><li>Быстрый режим: вводишь текущий средний балл и число оценок — сразу видишь комбинации</li><li>Показывает варианты: только «5», контрольные «5» (×2), смешанные «5» + «4» и только «4»</li><li>Второй режим: поштучный ввод оценок кнопками 5, 4, 3, 2, 1 с автосохранением</li><li>Доступно на Windows 10 / 11, Android (APK / проект GitHub) и iPhone (/M8k2p/)</li></ul>
+          <p style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 16px;">Вводи свои оценки и желаемый средний балл — видишь и готовые комбинации исправления, и можешь сам добавлять будущие оценки, чтобы сразу видеть, как изменится балл.</p>
+          <ul class="feat-list"><li>Единый понятный экран без лишних режимов: нажимай 5, 4, 3, 2, 1 (с весом ×1 или ×2)</li><li>Автоматический расчёт вариантов до цели: только «5», контрольные ×2, смешанные 5+4, только «4»</li><li>Симулятор будущих оценок: добавляй планируемые оценки и смотри в реальном времени, как растёт средний балл</li><li>Доступно на Windows 10/11, Android и iPhone (shelfapp.ru/markcalc/app/) без морганий</li></ul>
         </div>
       </div>
       <div>
           <div class="box">
             <h2>Windows 10 / 11</h2>
-            <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">Работает на любой Windows 10 и Windows 11 — собирается встроенным .NET за 2 секунды. Актуальная версия: <b>v0.8</b>.</p>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">Работает на любой Windows 10 и Windows 11 — собирается встроенным .NET за 2 секунды. Актуальная версия: <b>v0.9</b>.</p>
             <div class="update-note"><b>Обновление:</b> чтобы обновить приложение, сначала удалите старую папку/версию, а затем скачайте и запустите новую.</div>
-            <a class="btn btn-primary" href="./files/MarkCalc_Win11.zip" download style="width:100%;margin-bottom:14px;">Скачать MarkCalc v0.8 (.zip)</a>
+            <a class="btn btn-primary" href="./files/MarkCalc_Win11.zip" download style="width:100%;margin-bottom:14px;">Скачать MarkCalc v0.9 (.zip)</a>
             <ol class="steps">
               <li>Скачайте архив <code>.zip</code> и распакуйте его в любую папку (например, <code>C:\Apps\MarkCalc</code>).</li>
               <li>Дважды кликните по файлу <code>Run_MarkCalc.bat</code>. Встроенный компилятор .NET Windows 10 / 11 за 2 секунды создаст файл <code>MarkCalc.exe</code> и сразу запустит программу.</li>
@@ -106,7 +127,7 @@
           <div class="box">
             <h2>Android — APK и сборка через GitHub</h2>
             <p style="color:var(--muted);font-size:14px;margin:0 0 12px;">Готовый установочный файл <code>MarkCalc_v0.8.apk</code> уже включён — скачивайте и устанавливайте на Android.</p>
-            <a class="btn btn-primary" href="./files/MarkCalc.apk" download style="width:100%;margin-bottom:12px;">Скачать MarkCalc v0.8.apk</a>
+            <a class="btn btn-primary" href="./files/MarkCalc_v0.9.apk" download style="width:100%;margin-bottom:12px;">Скачать MarkCalc v0.9.apk</a>
             <ol class="steps">
               <li><b>Установка APK:</b> скачайте <code>MarkCalc.apk</code>, откройте файл и разрешите установку из неизвестных источников (из браузера).</li>
               <li><b>Сборка APK через GitHub:</b> загрузите папку <code>android_projects/MarkCalc_Android</code> в репозиторий GitHub → откройте вкладку <b>Actions</b> → скачайте готовый APK из <b>Artifacts</b> и положите в <code>markcalc/files/MarkCalc.apk</code>.</li>
@@ -115,8 +136,8 @@
           <div class="box">
             <span class="web-badge">Веб-версия • iPhone (без App Store)</span>
             <h2>iPhone — веб-версия в Safari</h2>
-            <p style="color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 12px;">Полноценная веб-версия открывается прямо в браузере (<code>shelfapp.ru/M8k2p/</code>) — работает офлайн на весь экран и ставится на рабочий стол за 2 нажатия.</p>
-            <a class="btn btn-primary" href="../M8k2p/" style="width:100%;margin-bottom:12px;">Открыть веб-версию →</a>
+            <p style="color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 12px;">Полноценная веб-версия открывается прямо в браузере (<code>shelfapp.ru/markcalc/app/</code>) — работает офлайн на весь экран и ставится на рабочий стол за 2 нажатия.</p>
+            <a class="btn btn-primary" href="./app/" style="width:100%;margin-bottom:12px;">Открыть веб-версию →</a>
             <ol class="steps">
               <li>Нажмите <b>«Открыть приложение»</b> именно в браузере <b>Safari</b>.</li>
               <li>Нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх внизу экрана).</li>
@@ -165,7 +186,7 @@
       if(ab && ap){
         ab.onclick = function(){
           var open = ap.classList.toggle('open');
-          ab.textContent = (open ? 'Скрыть архив ' : 'Архив версий (1) ') + (open ? '▴' : '▾');
+          ab.textContent = (open ? 'Скрыть архив ' : 'Архив версий (2) ') + (open ? '▴' : '▾');
         };
       }
       document.querySelectorAll('.ver-open-modal').forEach(function(btn){
